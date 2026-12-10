@@ -1,0 +1,75 @@
+{
+ "id": "bogota",
+ "name": {
+  "pt": "Bogotá",
+  "es": "Bogotá",
+  "en": "Bogotá"
+ },
+ "area": {
+  "pt": "Centro Internacional",
+  "es": "Centro Internacional",
+  "en": "Centro Internacional"
+ },
+ "country": {
+  "pt": "Colômbia",
+  "es": "Colombia",
+  "en": "Colombia"
+ },
+ "iso2": "CO",
+ "center": [
+  -74.069,
+  4.613
+ ],
+ "size_m": 1000,
+ "meshsize": 5,
+ "shape": [
+  199,
+  200,
+  44
+ ],
+ "rectangle_vertices": [
+  [
+   -74.07350615285308,
+   4.608508444125046
+  ],
+  [
+   -74.07350615285308,
+   4.617491555874955
+  ],
+  [
+   -74.06449384714692,
+   4.617491555874955
+  ],
+  [
+   -74.06449384714692,
+   4.608508444125046
+  ]
+ ],
+ "sources": {
+  "building_source": "OpenStreetMap",
+  "building_complementary_source": "Global Building Atlas",
+  "land_cover_source": "OpenStreetMap",
+  "canopy_height_source": "High Resolution 1m Global Canopy Height Maps v2",
+  "dem_source": "FABDEM"
+ },
+ "epw": {
+  "name": "Bogota-Eldorado.Intl.AP CUN COL",
+  "wmo": "802220"
+ },
+ "stats": {
+  "buildings": 1737,
+  "buildings_default_height": 0,
+  "max_building_height_m": 196.0,
+  "mean_building_height_m": 16.0,
+  "built_share": 0.324,
+  "tree_canopy_share": 0.171,
+  "mean_sky_view": 0.536,
+  "mean_green_view": 0.173,
+  "mean_solar_kwh_m2_year": 977.0,
+  "max_solar_kwh_m2_year": 1685.0,
+  "elevation_min_m": 2583.9,
+  "elevation_max_m": 2687.4
+ },
+ "view_point_height": 1.5,
+ "dem_min": 2583.948891365031
+}

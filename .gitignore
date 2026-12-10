@@ -1,0 +1,7 @@
+# Ambiente Python e downloads intermediários: não vão para o GitHub
+.venv.nosync/
+.venv/
+work/
+__pycache__/
+*.pyc
+.DS_Store

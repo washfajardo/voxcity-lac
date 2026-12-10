@@ -1,0 +1,75 @@
+{
+ "id": "sao_paulo",
+ "name": {
+  "pt": "São Paulo",
+  "es": "São Paulo",
+  "en": "São Paulo"
+ },
+ "area": {
+  "pt": "Avenida Paulista",
+  "es": "Avenida Paulista",
+  "en": "Avenida Paulista"
+ },
+ "country": {
+  "pt": "Brasil",
+  "es": "Brasil",
+  "en": "Brazil"
+ },
+ "iso2": "BR",
+ "center": [
+  -46.656,
+  -23.563
+ ],
+ "size_m": 1000,
+ "meshsize": 5,
+ "shape": [
+  199,
+  200,
+  35
+ ],
+ "rectangle_vertices": [
+  [
+   -46.660900122863445,
+   -23.567491555874955
+  ],
+  [
+   -46.660900122863445,
+   -23.558508444125042
+  ],
+  [
+   -46.65109987713655,
+   -23.558508444125042
+  ],
+  [
+   -46.65109987713655,
+   -23.567491555874955
+  ]
+ ],
+ "sources": {
+  "building_source": "OpenStreetMap",
+  "building_complementary_source": "Global Building Atlas",
+  "land_cover_source": "OpenStreetMap",
+  "canopy_height_source": "High Resolution 1m Global Canopy Height Maps v2",
+  "dem_source": "FABDEM"
+ },
+ "epw": {
+  "name": "Sao.Paulo-Campo.de.Marte.AP SP BRA",
+  "wmo": "837790"
+ },
+ "stats": {
+  "buildings": 1878,
+  "buildings_default_height": 27,
+  "max_building_height_m": 112.8,
+  "mean_building_height_m": 27.2,
+  "built_share": 0.491,
+  "tree_canopy_share": 0.211,
+  "mean_sky_view": 0.306,
+  "mean_green_view": 0.201,
+  "mean_solar_kwh_m2_year": 550.0,
+  "max_solar_kwh_m2_year": 1560.0,
+  "elevation_min_m": 761.3,
+  "elevation_max_m": 838.2
+ },
+ "view_point_height": 1.5,
+ "dem_min": 761.3248365131154
+}

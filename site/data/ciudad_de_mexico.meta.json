@@ -1,0 +1,75 @@
+{
+ "id": "ciudad_de_mexico",
+ "name": {
+  "pt": "Cidade do México",
+  "es": "Ciudad de México",
+  "en": "Mexico City"
+ },
+ "area": {
+  "pt": "Paseo de la Reforma",
+  "es": "Paseo de la Reforma",
+  "en": "Paseo de la Reforma"
+ },
+ "country": {
+  "pt": "México",
+  "es": "México",
+  "en": "Mexico"
+ },
+ "iso2": "MX",
+ "center": [
+  -99.1712,
+  19.4262
+ ],
+ "size_m": 1000,
+ "meshsize": 5,
+ "shape": [
+  199,
+  200,
+  52
+ ],
+ "rectangle_vertices": [
+  [
+   -99.17596269278447,
+   19.421708444125045
+  ],
+  [
+   -99.17596269278447,
+   19.430691555874958
+  ],
+  [
+   -99.16643730721553,
+   19.430691555874958
+  ],
+  [
+   -99.16643730721553,
+   19.421708444125045
+  ]
+ ],
+ "sources": {
+  "building_source": "OpenStreetMap",
+  "building_complementary_source": "Global Building Atlas",
+  "land_cover_source": "OpenStreetMap",
+  "canopy_height_source": "High Resolution 1m Global Canopy Height Maps v2",
+  "dem_source": "FABDEM"
+ },
+ "epw": {
+  "name": "Cuidad.Mexico.Central CMX MEX",
+  "wmo": "766800"
+ },
+ "stats": {
+  "buildings": 1708,
+  "buildings_default_height": 35,
+  "max_building_height_m": 246.0,
+  "mean_building_height_m": 25.4,
+  "built_share": 0.501,
+  "tree_canopy_share": 0.207,
+  "mean_sky_view": 0.402,
+  "mean_green_view": 0.276,
+  "mean_solar_kwh_m2_year": 977.0,
+  "max_solar_kwh_m2_year": 2086.0,
+  "elevation_min_m": 2232.3,
+  "elevation_max_m": 2242.9
+ },
+ "view_point_height": 1.5,
+ "dem_min": 2232.271637240234
+}

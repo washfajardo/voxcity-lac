@@ -1,0 +1,46 @@
+{
+  "meshsize": 5,
+  "size_m": 1000,
+  "cities": [
+    {
+      "id": "sao_paulo",
+      "name": {"pt": "São Paulo", "es": "São Paulo", "en": "São Paulo"},
+      "area": {"pt": "Avenida Paulista", "es": "Avenida Paulista", "en": "Avenida Paulista"},
+      "country": {"pt": "Brasil", "es": "Brasil", "en": "Brazil"},
+      "iso2": "BR",
+      "center": [-46.656, -23.563]
+    },
+    {
+      "id": "ciudad_de_mexico",
+      "name": {"pt": "Cidade do México", "es": "Ciudad de México", "en": "Mexico City"},
+      "area": {"pt": "Paseo de la Reforma", "es": "Paseo de la Reforma", "en": "Paseo de la Reforma"},
+      "country": {"pt": "México", "es": "México", "en": "Mexico"},
+      "iso2": "MX",
+      "center": [-99.1712, 19.4262]
+    },
+    {
+      "id": "bogota",
+      "name": {"pt": "Bogotá", "es": "Bogotá", "en": "Bogotá"},
+      "area": {"pt": "Centro Internacional", "es": "Centro Internacional", "en": "Centro Internacional"},
+      "country": {"pt": "Colômbia", "es": "Colombia", "en": "Colombia"},
+      "iso2": "CO",
+      "center": [-74.069, 4.613]
+    },
+    {
+      "id": "buenos_aires",
+      "name": {"pt": "Buenos Aires", "es": "Buenos Aires", "en": "Buenos Aires"},
+      "area": {"pt": "Microcentro e Obelisco", "es": "Microcentro y Obelisco", "en": "Microcentro and Obelisco"},
+      "country": {"pt": "Argentina", "es": "Argentina", "en": "Argentina"},
+      "iso2": "AR",
+      "center": [-58.3795, -34.6040]
+    },
+    {
+      "id": "santo_domingo",
+      "name": {"pt": "Santo Domingo", "es": "Santo Domingo", "en": "Santo Domingo"},
+      "area": {"pt": "Zona Colonial", "es": "Zona Colonial", "en": "Zona Colonial"},
+      "country": {"pt": "República Dominicana", "es": "República Dominicana", "en": "Dominican Republic"},
+      "iso2": "DO",
+      "center": [-69.8835, 18.4735]
+    }
+  ]
+}

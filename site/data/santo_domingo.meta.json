@@ -1,0 +1,75 @@
+{
+ "id": "santo_domingo",
+ "name": {
+  "pt": "Santo Domingo",
+  "es": "Santo Domingo",
+  "en": "Santo Domingo"
+ },
+ "area": {
+  "pt": "Zona Colonial",
+  "es": "Zona Colonial",
+  "en": "Zona Colonial"
+ },
+ "country": {
+  "pt": "República Dominicana",
+  "es": "República Dominicana",
+  "en": "Dominican Republic"
+ },
+ "iso2": "DO",
+ "center": [
+  -69.8835,
+  18.4735
+ ],
+ "size_m": 1000,
+ "meshsize": 5,
+ "shape": [
+  199,
+  200,
+  11
+ ],
+ "rectangle_vertices": [
+  [
+   -69.88823557877625,
+   18.469008444125045
+  ],
+  [
+   -69.88823557877625,
+   18.477991555874958
+  ],
+  [
+   -69.87876442122375,
+   18.477991555874958
+  ],
+  [
+   -69.87876442122375,
+   18.469008444125045
+  ]
+ ],
+ "sources": {
+  "building_source": "OpenStreetMap",
+  "building_complementary_source": "Global Building Atlas",
+  "land_cover_source": "OpenStreetMap",
+  "canopy_height_source": "High Resolution 1m Global Canopy Height Maps v2",
+  "dem_source": "FABDEM"
+ },
+ "epw": {
+  "name": "Santo.Domingo NC DOM",
+  "wmo": "784860"
+ },
+ "stats": {
+  "buildings": 1676,
+  "buildings_default_height": 0,
+  "max_building_height_m": 34.1,
+  "mean_building_height_m": 8.4,
+  "built_share": 0.312,
+  "tree_canopy_share": 0.131,
+  "mean_sky_view": 0.57,
+  "mean_green_view": 0.174,
+  "mean_solar_kwh_m2_year": 1232.0,
+  "max_solar_kwh_m2_year": 1950.0,
+  "elevation_min_m": -1.6,
+  "elevation_max_m": 31.1
+ },
+ "view_point_height": 1.5,
+ "dem_min": -1.5612873721437472
+}
