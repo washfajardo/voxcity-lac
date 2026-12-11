@@ -71,5 +71,22 @@
   "elevation_max_m": 2242.9
  },
  "view_point_height": 1.5,
+ "sun": {
+  "ref_date": "01-01",
+  "dates": [
+   "01-01",
+   "08-01"
+  ],
+  "hours": [
+   6,
+   20
+  ],
+  "max_jan_surface_kwh_m2": 157.5,
+  "trees": 6,
+  "bus_stops": [
+   "La Diana",
+   "Avenida Chapultepec - Varsovia"
+  ]
+ },
  "dem_min": 2232.271637240234
 }

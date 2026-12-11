@@ -6,7 +6,7 @@
 <title>VoxCity LAC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --blue:#0A2A5E; --blue2:#1F5CA8; --blue3:#5F8DC6; --blue4:#9DB6D9;
@@ -16,204 +16,395 @@
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
 a{color:var(--blue2)}
-button{font:inherit;color:inherit}
+button,select,input{font:inherit;color:inherit}
+h1,h2,h3,p,figure,dl,ul{margin:0}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.app{display:grid;grid-template-columns:380px 1fr;height:100vh}
-.panel{background:var(--card);border-right:1px solid var(--rule);overflow-y:auto;padding:22px 22px 28px}
-.stage{position:relative;min-width:0;background:var(--bg)}
-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-canvas:active{cursor:grabbing}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-h1{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.1;margin:0;color:var(--blue)}
-.tag{margin:8px 0 0;color:var(--ink2)}
-.lang{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;flex:none}
-.lang button{border:0;background:none;padding:5px 9px;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer}
+.page{max-width:1500px;margin:auto;padding:clamp(14px,2.6vw,40px)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.eyebrow,.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ink3)}
+.eyebrow{color:var(--blue2)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.2vw,44px);line-height:1.08;color:var(--blue);margin-top:4px}
+.tools{display:flex;align-items:center;gap:16px}
+.count{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lang{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff}
+.lang button{border:0;background:none;padding:6px 10px;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--blue);color:#fff}
-h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin:24px 0 9px}
-.cities{display:grid;gap:6px}
-.city{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer}
-.city b{display:block;font-weight:600}
-.city span{color:var(--ink3);font-size:13px}
-.city[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue);background:#F2F6FC}
-.layers{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.layer{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;font-weight:500}
-.layer[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.check{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--ink2)}
+.group{display:flex;flex-wrap:wrap;gap:7px}
+.strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:18px 0 16px}
+.choice{border:1px solid #B9C3D2;border-radius:8px;background:#fff;padding:7px 13px;min-height:38px;font-weight:600;font-size:14px;color:var(--blue);cursor:pointer;text-align:left}
+.choice:hover{border-color:var(--blue2);background:#F2F6FC}
+.choice[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.choice small{display:block;font-weight:400;font-size:12px;color:var(--ink3)}
+.choice[aria-pressed=true] small{color:#D5DFEE}
+.panel{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(290px,1fr);gap:clamp(22px,3vw,52px);align-items:start}
+.viewer{background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden;min-width:0}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:7px 9px;border-bottom:1px solid var(--rule)}
+.block{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.vb{border:1px solid #C5CEDB;background:#fff;border-radius:7px;min-width:32px;min-height:32px;padding:3px 9px;font-size:13px;font-weight:600;color:var(--blue);cursor:pointer;line-height:1.2}
+.vb.glyph{font-size:17px;line-height:1;padding:2px 7px}
+.vb:hover{background:#F2F6FC}
+.vb[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.vb:disabled{color:#A9B3C2;cursor:default;background:#fff}
+.check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2)}
 .check input{width:16px;height:16px;accent-color:var(--blue)}
-.legend .bar{height:14px;border-radius:4px;border:1px solid var(--rule)}
-.legend .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-top:4px}
-.legend p{margin:8px 0 0;color:var(--ink2);font-size:14px}
-.swatches{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:14px}
-.swatches span{display:flex;align-items:center;gap:8px}
-.swatches i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.15);flex:none}
-dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:5px 14px;font-size:14px}
+.field{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2)}
+.field select{border:1px solid #C5CEDB;border-radius:7px;background:#fff;min-height:32px;padding:2px 6px;max-width:100%}
+.time{flex-basis:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding-top:6px;border-top:1px solid #E7EBF1;font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.time .head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.time output{color:var(--blue);font-weight:700;font-size:15px}
+.time input[type=range]{width:100%;min-width:0;height:28px;margin:0;accent-color:var(--blue);cursor:pointer}
+[hidden]{display:none !important}
+.stage{position:relative;height:clamp(360px,62vh,680px);background:var(--bg)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#ink{pointer-events:none}
+.compass{position:absolute;right:10px;top:10px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94);border:1px solid var(--rule);display:grid;place-items:center;pointer-events:none}
+.compass svg{width:28px;height:28px}
+.tagA,.tagB{position:absolute;left:10px;top:8px;font-weight:700;font-size:14px;color:var(--blue);background:rgba(255,255,255,.92);border:1px solid var(--rule);border-radius:7px;padding:2px 9px;pointer-events:none;max-width:calc(50% - 20px)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--ink2);z-index:2;text-align:center;padding:24px}
+.readout{min-height:2.3em;padding:6px 12px;background:#EEF2F8;color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;min-height:34px;padding:6px 12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink2)}
+.sw{display:inline-flex;align-items:center;gap:6px}
+.sw i{width:13px;height:13px;border-radius:3px;border:1px solid rgba(0,0,0,.18);flex:none}
+.sw i.ring{border-radius:50%;border:2px solid var(--blue);background:#fff}
+.sw i.dash{border-radius:50%;border:1.5px dashed var(--ink2);background:none}
+.grade{display:inline-flex;align-items:center;gap:7px}
+.grade i{width:120px;height:12px;border-radius:3px;border:1px solid var(--rule)}
+.grade b{font-weight:600;color:var(--ink)}
+figcaption{padding:7px 12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink3)}
+aside h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.7vw,38px);line-height:1.12;color:var(--blue);margin:6px 0 12px}
+aside p{color:var(--ink2);font-size:16px}
+.plans{display:grid;gap:10px;margin-top:14px}
+.plan{border:1px solid var(--rule);border-radius:9px;background:#fff;padding:10px 12px}
+.plan h3{font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;margin:0 0 2px}
+.plan .big{font-size:24px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1.2}
+.plan .big span{font-size:13px;font-weight:400;color:var(--ink2);margin-left:6px}
+.plan .more{font-size:13px;color:var(--ink2)}
+.locator{margin-top:20px;background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.locator .lh{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--rule)}
+.locator .lh b{color:var(--ink)}
+.locator .key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.locator .key i{width:14px;height:10px;border:2px solid var(--hi);background:rgba(217,96,10,.12)}
+#loc{display:block;width:100%;height:190px;background:#F3F1EA;touch-action:none;cursor:grab}
+#loc.drag{cursor:grabbing}
+#loc text{font-family:var(--sans);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;fill:var(--ink2);pointer-events:none}
+#loc text.district{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;fill:#4A586F}
+#loc text.place{font-size:10px;font-weight:500;fill:#2F6B3A}
+#loc text.street{font-size:9.5px;fill:#5C6A82}
+#loc text.site{font-size:11px;font-weight:700;fill:var(--hitext)}
+#loc text.gd{font-size:10px;font-weight:600;fill:var(--ink)}
+#loc path{fill:none;vector-effect:non-scaling-stroke}
+#loc-park{fill:#CFE2C3 !important}
+#loc-water{fill:#B5D3E6 !important}
+#loc-waterway{stroke:#B5D3E6;stroke-width:2}
+#loc-minor{stroke:#fff;stroke-width:1.4}
+#loc-casing{stroke:#C9BFA9;stroke-width:4;stroke-linecap:round}
+#loc-major{stroke:#FBEFC9;stroke-width:2.6;stroke-linecap:round}
+#loc-site{fill:rgba(217,96,10,.12);stroke:var(--hi);stroke-width:2;vector-effect:non-scaling-stroke}
+.ltools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;padding:6px 9px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink3)}
+.credit{display:block;padding:0 10px 7px;font-size:11px;color:var(--ink3)}
+aside h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin:22px 0 8px}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:14px}
 dt{color:var(--ink2)}
 dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.notes{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
-.notes li{margin:0 0 7px}
-.src{margin:0;padding-left:18px;font-size:14px;color:var(--ink2)}
-.src li{margin:0 0 4px}
-.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink3)}
-.hud{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.hud button{width:38px;height:38px;border:1px solid var(--rule);background:#fff;border-radius:9px;cursor:pointer;font-size:18px;line-height:1;color:var(--blue)}
-.hud button.wide{width:auto;padding:0 11px;font-size:13px;font-weight:600}
-.compass{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--rule);display:grid;place-items:center;margin-bottom:4px}
-.compass svg{width:30px;height:30px}
-.title{position:absolute;left:18px;top:14px;pointer-events:none}
-.title b{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--blue);display:block;line-height:1.15}
-.title span{color:var(--ink2);font-size:14px}
-.hint{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--ink3);pointer-events:none}
-.scale{position:absolute;right:14px;bottom:14px;font-size:13px;color:var(--ink3);pointer-events:none;text-align:right}
-#tip{position:absolute;pointer-events:none;background:rgba(11,27,51,.94);color:#fff;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:240px;display:none;z-index:3}
-#tip b{display:block;font-size:14px}
-#loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--ink2);font-size:15px;z-index:2;text-align:center;padding:24px}
-#loading[hidden]{display:none}
-@media (max-width:1240px){ .hint{display:none} }
-@media (max-width:820px){
-  html,body{height:auto}
-  .app{display:flex;flex-direction:column;height:auto}
-  .stage{order:1;height:62vh;min-height:340px;border-bottom:1px solid var(--rule)}
-  .panel{order:2;border-right:0;overflow:visible;padding:18px 16px 26px}
-  .hint{display:none}
-  .title b{font-size:19px}
+.steps{margin-top:18px}
+.hint{margin-top:8px;font-size:13px;color:var(--ink3)}
+footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink2);display:grid;gap:8px}
+footer b{color:var(--ink)}
+footer h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin-top:10px}
+footer ul{padding-left:18px}
+footer li{margin:0 0 5px}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+details ul{margin-top:8px}
+.foot{font-size:13px;color:var(--ink3)}
+@media (max-width:600px){
+  #cities{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:6px;scroll-snap-type:x proximity}
+  #cities .choice{flex:none;scroll-snap-align:start}
+}
+@media (max-width:900px){
+  .panel{grid-template-columns:1fr}
+  .stage{height:clamp(320px,58vh,520px)}
+  aside p{font-size:15px}
+  .tagA,.tagB{max-width:calc(100% - 70px)}
 }
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="panel">
-    <div class="top">
-      <h1>VoxCity LAC</h1>
-      <div class="lang" role="group" aria-label="Idioma">
-        <button type="button" data-lang="pt">PT</button>
-        <button type="button" data-lang="es">ES</button>
-        <button type="button" data-lang="en">EN</button>
+<main class="page">
+  <header class="mast">
+    <div><b class="eyebrow" data-t="project"></b><h1 data-t="title"></h1></div>
+    <div class="tools">
+      <span class="count" id="count"></span>
+      <div class="lang" role="group" id="lang" aria-label="Idioma">
+        <button type="button" data-lang="pt" lang="pt">PT</button>
+        <button type="button" data-lang="es" lang="es">ES</button>
+        <button type="button" data-lang="en" lang="en">EN</button>
       </div>
     </div>
-    <p class="tag" data-t="tag"></p>
+  </header>
 
-    <h2 data-t="h_cities"></h2>
-    <div class="cities" id="cities"></div>
+  <div class="strip">
+    <span class="label" id="cities-label" data-t="h_cities"></span>
+    <nav class="group" id="cities" aria-labelledby="cities-label"></nav>
+  </div>
 
-    <h2 data-t="h_layers"></h2>
-    <div class="layers" id="layers"></div>
-    <label class="check"><input type="checkbox" id="trees" checked> <span data-t="show_trees"></span></label>
+  <section class="panel" aria-labelledby="question">
+    <figure class="viewer">
+      <div class="vbar">
+        <div class="block" id="nav">
+          <button type="button" class="vb glyph" id="rl" data-ta="rot_l">↺</button>
+          <button type="button" class="vb glyph" id="rr" data-ta="rot_r">↻</button>
+          <button type="button" class="vb" id="zout" data-ta="zoom_out">−</button>
+          <button type="button" class="vb" id="zin" data-ta="zoom_in">+</button>
+          <button type="button" class="vb" id="top" data-t="view_top"></button>
+          <button type="button" class="vb" id="reset" data-t="view_reset"></button>
+        </div>
+        <div class="block" id="modes" role="group"></div>
+        <label class="check" id="treesWrap"><input type="checkbox" id="trees" checked> <span data-t="show_trees"></span></label>
+        <label class="check" id="solidsWrap"><input type="checkbox" id="solids" checked> <span data-t="show_solids"></span></label>
+        <label class="field" id="zoneWrap"><span data-t="extent"></span> <select id="zone"></select></label>
+        <div class="time" id="time">
+          <div class="head">
+            <label class="field" id="dateWrap"><span data-t="date"></span> <select id="date"></select></label>
+            <span class="field"><label for="hour" data-t="local_time"></label> <output id="clock" for="hour date"></output></span>
+          </div>
+          <span id="h0"></span><input type="range" id="hour" step="1"><span id="h1"></span>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="gl" tabindex="0" role="img"></canvas>
+        <canvas id="ink" aria-hidden="true"></canvas>
+        <div class="tagA" id="tagA" hidden></div>
+        <div class="tagB" id="tagB" hidden></div>
+        <div class="compass" aria-hidden="true"><svg id="needle" viewBox="0 0 30 30"><path d="M15 3 L20 17 L15 14 L10 17 Z" fill="#D9600A"/><text x="15" y="27" text-anchor="middle" font-size="8" font-weight="700" fill="#0A2A5E" font-family="sans-serif">N</text></svg></div>
+        <div id="loading"></div>
+      </div>
+      <div class="readout" id="readout" role="status" aria-live="off"></div>
+      <div class="legend" id="legend"></div>
+      <figcaption id="caption"></figcaption>
+    </figure>
 
-    <h2 data-t="h_legend"></h2>
-    <div class="legend" id="legend"></div>
+    <aside>
+      <div aria-live="polite" aria-atomic="true">
+        <b class="eyebrow" id="kind"></b>
+        <h2 id="question"></h2>
+        <p id="description"></p>
+        <div class="plans" id="plans" hidden></div>
+      </div>
+      <figure class="locator">
+        <div class="lh"><b id="loc-place"></b><span class="key"><i></i><span data-t="loc_area"></span></span></div>
+        <svg id="loc" role="group" tabindex="0" aria-labelledby="loc-title" aria-describedby="loc-desc">
+          <title id="loc-title"></title><desc id="loc-desc"></desc>
+          <g id="loc-world" aria-hidden="true">
+            <path id="loc-park"/><path id="loc-water"/><path id="loc-waterway"/>
+            <path id="loc-minor"/><path id="loc-casing"/><path id="loc-major"/>
+            <rect id="loc-site"/>
+          </g>
+          <g id="loc-labels" aria-hidden="true"></g>
+          <g aria-hidden="true">
+            <g id="loc-north"><path d="M0 0l-3.2 8 3.2-1.8L3.2 8Z" fill="#0A2A5E" stroke="#fff" stroke-width="1"/><text class="gd" text-anchor="middle" y="18">N</text></g>
+            <g id="loc-scale"><text class="gd" y="-5" id="loc-dist"></text><path id="loc-bar" style="stroke:#0A2A5E;stroke-width:1.5"/></g>
+          </g>
+        </svg>
+        <div class="ltools">
+          <div class="block">
+            <button type="button" class="vb" id="loc-in" data-ta="loc_in">+</button>
+            <button type="button" class="vb" id="loc-out" data-ta="loc_out">−</button>
+            <button type="button" class="vb" id="loc-home" data-t="loc_home"></button>
+          </div>
+          <span data-t="loc_hint"></span>
+        </div>
+        <small class="credit" id="loc-credit"></small>
+      </figure>
+      <h3 data-t="h_stats"></h3>
+      <dl id="stats"></dl>
+    </aside>
+  </section>
 
-    <h2 data-t="h_stats"></h2>
-    <dl id="stats"></dl>
+  <nav class="group steps" id="steps"></nav>
+  <p class="hint" data-t="hint_views"></p>
 
-    <h2 data-t="h_notes"></h2>
-    <ul class="notes" id="notes"></ul>
-
-    <h2 data-t="h_sources"></h2>
-    <ul class="src" id="sources"></ul>
-
+  <footer>
+    <p><b data-t="h_model"></b> <span id="method"></span></p>
+    <p><b data-t="h_sources"></b> <span id="sources"></span></p>
+    <h3 data-t="h_notes"></h3>
+    <ul id="notes"></ul>
+    <details>
+      <summary data-t="h_assume"></summary>
+      <ul id="assume"></ul>
+    </details>
     <p class="foot" id="foot"></p>
-  </aside>
-
-  <main class="stage">
-    <canvas id="gl" tabindex="0" role="img"></canvas>
-    <div class="title"><b id="t_city"></b><span id="t_area"></span></div>
-    <div class="hud">
-      <div class="compass" aria-hidden="true"><svg id="needle" viewBox="0 0 30 30"><path d="M15 3 L20 17 L15 14 L10 17 Z" fill="#D9600A"/><text x="15" y="27" text-anchor="middle" font-size="8" font-weight="700" fill="#0A2A5E" font-family="sans-serif">N</text></svg></div>
-      <button type="button" id="zin" data-ta="zoom_in">+</button>
-      <button type="button" id="zout" data-ta="zoom_out">−</button>
-      <button type="button" id="top" class="wide" data-t="view_top"></button>
-      <button type="button" id="reset" class="wide" data-t="view_reset"></button>
-    </div>
-    <div class="hint" data-t="hint"></div>
-    <div class="scale" id="scale"></div>
-    <div id="tip" role="status"></div>
-    <div id="loading"></div>
-  </main>
-</div>
+  </footer>
+</main>
 
 <noscript><p style="padding:24px">VoxCity LAC precisa de JavaScript e WebGL para mostrar os modelos 3D.</p></noscript>
 
 <script src="data/cities.js"></script>
 <script>
 "use strict";
-/* ---------- text ---------- */
+/* ================= text ================= */
 const T = {
 pt:{
- tag:"Modelos 3D em voxels de bairros centrais de cidades da América Latina e do Caribe, gerados com dados abertos pelo VoxCity.",
- h_cities:"Cidades", h_layers:"Camadas", h_legend:"Legenda", h_stats:"Números do recorte", h_notes:"Como ler, e limites", h_sources:"Fontes",
- show_trees:"Mostrar árvores",
- l_model:"Modelo 3D", l_svi:"Céu visível", l_gvi:"Verde visível", l_solar:"Sol no ano",
+ project:"VoxCity LAC · Forma urbana e sol", title:"O sol nos bairros centrais", language:"Idioma",
+ h_cities:"Área de estudo", steps:"Análises", count:"Análise", h_stats:"Números do recorte", h_notes:"Como ler, e limites", h_sources:"Fontes", h_model:"Modelo", h_assume:"Premissas dos cálculos e créditos dos dados",
+ v_form:"Forma urbana", v_surf:"Superfícies dos edifícios", v_ground:"Sol no chão", v_plant:"Cenário de plantio", v_bus:"Sombra nos pontos de ônibus", v_svi:"Céu visível", v_gvi:"Verde visível", v_solar:"Sol no ano",
+ k_form:"Geometria urbana", k_surf:"Sol em telhados e paredes", k_ground:"Irradiância instantânea", k_plant:"Cenário de plantio", k_bus:"Sombra para quem espera", k_svi:"Abertura do céu", k_gvi:"Vegetação à vista", k_solar:"Sol acumulado",
+ q_form:"Como os edifícios moldam este bairro?", q_surf:"Quando o sol alcança cada face de um edifício?", q_ground:"Onde o sol chega ao nível do pedestre?", q_plant:"Quanta sombra dariam {n} árvores a mais?", q_bus:"Onde seis árvores dariam sombra aos pontos de ônibus?", q_svi:"Quanto céu um pedestre enxerga?", q_gvi:"Quanto verde um pedestre enxerga?", q_solar:"Quanto sol o chão recebe em um ano?",
+ d_form:"Gire o modelo de {a}. O edifício mais alto do recorte chega a {h} m. Selecione um telhado, uma parede ou uma copa para ver a altura.",
+ d_surf:"Selecione um telhado ou uma parede. Mova o controle para acompanhar o sol das {h0} às {h1}, ou troque entre {d0} e {d1} para comparar a mesma hora. O total de janeiro mostra a energia acumulada no mês, até {e} kWh/m² neste recorte.",
+ d_ground:"{d}, {t}, a 1,5 m do solo. O arquivo climático de {s} dá {dni} W/m² de irradiância direta normal e {dhi} W/m² de difusa horizontal para essa hora, com o sol a {el}° de altura. Selecione uma célula para ver o efeito da sombra no local.",
+ d_night:"{d}, {t}: o sol está abaixo do horizonte nessa hora.",
+ d_plant:"Compare a mesma hora antes e depois de acrescentar {n} árvores hipotéticas de 10 m. Em {d}, às {t}, o modelo reduz a irradiância em pelo menos 5 W/m² em {c} células abertas. Mude para Diferença e selecione uma célula para ver a variação.",
+ d_bus:"{d}, a 1,5 m do solo. Plano A: as seis árvores do cenário de plantio, espalhadas pelo bairro. Plano B: três árvores perto de cada ponto. As células destacadas recebem pelo menos 100 W/m² a menos de sol do que antes do plantio, na mesma hora.",
  d_svi:"Fração do céu visível por um pedestre, em todo o hemisfério acima dele (0 = nada, 1 = céu aberto). Valores baixos indicam ruas fechadas por edifícios ou copas.",
  d_gvi:"Fração do campo de visão horizontal de um pedestre (30° abaixo a 30° acima do horizonte) ocupada por vegetação (0 a 1).",
  d_solar:"Irradiação solar global acumulada em um ano típico, ao nível do pedestre, com a sombra de edifícios e árvores.",
- u_solar:"kWh/m² por ano", low:"baixo", high:"alto", novalue:"Sem valor (edifícios, água)",
- view_top:"Vista de cima", view_reset:"Vista inicial", zoom_in:"Aproximar", zoom_out:"Afastar",
- hint:"Arraste para girar · role para aproximar · Shift + arraste para mover · setas no teclado",
- scale:"1 voxel = {m} m · recorte de {s} m × {s} m",
- loading:"Carregando {c}…", nodata:"Nenhuma cidade gerada ainda. Rode build.py.", nowebgl:"Este navegador não oferece WebGL 2, necessário para o modelo 3D.",
- canvas:"Modelo 3D em voxels de {c}, {a}. Camada: {l}.",
+ show_trees:"Mostrar árvores", show_solids:"Mostrar edifícios e copas", extent:"Extensão do mapa", zone0:"Bairro todo · dois pontos", date:"Data", local_time:"Hora local",
+ m_hourly:"Irradiância por hora", m_jan:"Total de janeiro", m_before:"Antes", m_after:"Com árvores", m_change:"Diferença", m_surf:"Medida nas superfícies", m_plant:"Cenário de árvores",
+ rot_l:"Girar para a esquerda", rot_r:"Girar para a direita", view_top:"Vista de cima", view_reset:"Vista inicial", zoom_in:"Aproximar", zoom_out:"Afastar",
+ help3d:"Arraste para girar · role para aproximar · Shift + arraste para mover · selecione uma superfície para ver valores",
+ helpplan:"Arraste para mover · role para aproximar · selecione uma célula para ver valores",
+ helpdual:"Arraste um dos mapas para girar os dois · role ou use dois dedos para aproximar",
+ keys:"Setas movem ou giram, + e − aproximam e afastam, Home volta à vista inicial e Enter consulta o centro.",
+ hint_views:"Escolha uma análise, ou use as setas esquerda e direita do teclado fora dos mapas.",
+ cell:"Célula", r_bh:"Altura do edifício", r_tree:"Copa de árvore", r_elev:"Elevação", r_ground:"Chão", r_under:"Subsolo", novalue:"Sem valor",
+ s_roof:"Telhado", s_north:"Parede norte", s_east:"Parede leste", s_south:"Parede sul", s_west:"Parede oeste",
+ lg_bld:"Edifício", lg_tree:"Árvore", lg_surfflux:"Irradiância na superfície", lg_jan:"Energia em janeiro", lg_flux:"Irradiância no chão", lg_delta:"Com árvores − antes", lg_local:"escala deste recorte", lg_new:"Árvores propostas", lg_none:"Sem valor (edifícios, água)", lg_gain:"Redução de sol ≥ 100 W/m²", lg_prop:"Árvore proposta · 10 m", lg_canopy:"Copa existente", lg_ring:"30 m ao redor do ponto", low:"baixo", high:"alto", u_solar:"kWh/m² por ano",
+ p_a:"A. Seis árvores espalhadas pelo bairro", p_b:"B. Três árvores perto de cada ponto", p_either:"a até 30 m de um dos pontos", p_this:"a até 30 m deste ponto", p_total:"No bairro todo: {v} m²", p_read:"Irradiância no ponto: {a} → {b} W/m²",
+ scale3d:"1 voxel = {m} m · recorte de {s} m × {s} m",
+ loading:"Carregando {c}…", loadingsun:"Carregando os cálculos de sol de {c}…", nodata:"Nenhuma cidade gerada ainda. Rode build.py.", nowebgl:"Este navegador não oferece WebGL 2, necessário para o modelo 3D.",
+ canvas:"{v}: {c}, {a}.",
  s_bld:"Edifícios", s_maxh:"Altura máxima", s_meanh:"Altura média (por área)", s_built:"Área ocupada por edifícios", s_tree:"Área sob copa de árvores",
  s_svi:"Céu visível médio", s_gvi:"Verde visível médio", s_solar:"Sol médio no pedestre", s_elev:"Elevação do terreno",
+ method:"Células de {m} m · {s} m × {s} m · relevo incluído. Alturas, clima e premissas de plantio estão descritos abaixo.",
  n_sample:"Cada modelo é um recorte de {s} m × {s} m em uma área central. Não representa a cidade inteira e não serve para comparar cidades.",
  n_height:"Alturas dos edifícios: valor declarado no OpenStreetMap quando existe; nos demais, estimativa por satélite do Global Building Atlas.", n_default:"{d} de {n} edifícios ficaram sem nenhuma das duas e usam a altura padrão do VoxCity.",
  n_tree:"Árvores: altura de copa estimada por satélite (Meta e WRI, resolução de 1 m). Árvores de rua pequenas podem faltar.",
- n_sim:"Simulações calculadas a {h} m do solo. Sol: soma de um ano típico do arquivo climático da estação mais próxima ({e}).",
- n_res:"Resolução de {m} m: detalhes menores que isso (marquises, recuos, telhados) não aparecem.",
- tip_b:"Edifício", tip_t:"Árvore", tip_g:"Subsolo", tip_h:"Altura", tip_c:"Copa", tip_e:"Elevação",
- foot:"Feito com <a href=\"https://github.com/kunifujiwara/VoxCity\">VoxCity</a> {v}. Para adicionar uma cidade, edite <code>cities.json</code> e rode <code>build.py</code>. Modelo completo desta cidade: <a href=\"{h5}\">{id}.h5</a>.",
+ n_hour:"Cada hora mostrada é uma hora real do arquivo climático de ano típico ({e}), com as nuvens daquele dia. Um meio-dia nublado mostra pouca diferença entre sol e sombra: experimente outras horas e a outra data.",
+ n_plant:"As árvores propostas são hipotéticas e servem para ilustrar o efeito da sombra em chão aberto. Propriedade do terreno, largura de calçada, redes subterrâneas e viabilidade do plantio exigem verificação local.",
+ n_res:"Resolução de {m} m: detalhes menores que isso (marquises, recuos, forma dos telhados) não aparecem. Cada face de parede recebe um único valor por célula, a média da parte exposta.",
+ a_dates:"Datas de estudo: {d0} e {d1} de um ano típico. Horas de {h0} a {h1}, hora legal local, sem horário de verão. O dia de referência desta área é {r}: dos dois, o que tem mais sol direto entre 12h e 17h no arquivo climático.",
+ a_surf:"Telhados e paredes: irradiância global em cada face exposta, calculada pelo VoxCity com céu difuso isotrópico e sombra de edifícios e árvores. O total de janeiro soma todas as horas do mês.",
+ a_ground:"Chão: irradiância global horizontal a 1,5 m, igual à do VoxCity (direta com sombra, mais difusa vezes a fração de céu visível). Valores guardados em passos de 5 W/m².",
+ a_trees:"Árvores existentes e propostas deixam passar parte da luz, conforme o padrão do VoxCity (coeficiente de extinção 0,6 e densidade de área foliar 1,0 por metro). Luz refletida e obstáculos fora do recorte não entram no cálculo.",
+ a_sites:"Cenário de plantio: {n} árvores de 10 m, com copa de 5 m a 10 m de altura sobre cinco células, nos pontos de chão aberto que mais recebem sol no dia de referência, a pelo menos 150 m umas das outras e a 40 m da borda. Não entram vias, água, edifícios nem copas existentes.",
+ a_bus:"Pontos de ônibus: dos {c} pontos com nome no OpenStreetMap dentro do recorte, os dois com mais sol às 14h do dia de referência, a pelo menos 150 m um do outro. O plano B põe três árvores a até 50 m de cada ponto, nas células elegíveis mais próximas, a pelo menos 20 m umas das outras. As áreas contam células de 5 m sem edifício nem água. O limite de 100 W/m² é um valor de comparação, não uma norma.",
+ a_nobus:"Não há pontos de ônibus com nome no OpenStreetMap dentro deste recorte; por isso a análise de pontos de ônibus não aparece aqui.",
+ a_credit:"A estrutura desta página (perguntas por análise, controle de data e hora, cenário de plantio e sombra em pontos de ônibus) segue a demonstração pública \"Sunlight across neighborhoods\" feita com o VoxCity para Seul e outras cidades. Código e dados desta página foram refeitos para as áreas da América Latina e do Caribe.",
+ loc_area:"Área de estudo", loc_title:"Mapa de localização", loc_in:"Aproximar o mapa de localização", loc_out:"Afastar o mapa de localização", loc_home:"Recentrar", loc_hint:"Arraste para mover · role ou use dois dedos para aproximar",
+ loc_desc:"O contorno laranja marca a área de estudo em {a}. Setas movem o mapa, + e − aproximam e afastam, Home volta à área de estudo.",
+ loc_credit:"© colaboradores do OpenStreetMap (ODbL), dados de {d}",
+ foot:"Feito com <a href=\"https://github.com/kunifujiwara/VoxCity\">VoxCity</a>. Para adicionar uma cidade, edite <code>cities.json</code> e rode <code>build.py</code>. Modelo completo desta cidade: <a href=\"{h5}\">{id}.h5</a>.",
  lc:["","Solo exposto","Campo","Arbustos","Agricultura","Arvoredo","Musgo","Área úmida","Mangue","Água","Neve","Área urbanizada","Via","Edifício","Sem dado"]
 },
 es:{
- tag:"Modelos 3D en vóxeles de barrios centrales de ciudades de América Latina y el Caribe, generados con datos abiertos por VoxCity.",
- h_cities:"Ciudades", h_layers:"Capas", h_legend:"Leyenda", h_stats:"Números del recorte", h_notes:"Cómo leer, y límites", h_sources:"Fuentes",
- show_trees:"Mostrar árboles",
- l_model:"Modelo 3D", l_svi:"Cielo visible", l_gvi:"Verde visible", l_solar:"Sol en el año",
+ project:"VoxCity LAC · Forma urbana y sol", title:"El sol en los barrios centrales", language:"Idioma",
+ h_cities:"Área de estudio", steps:"Análisis", count:"Análisis", h_stats:"Números del recorte", h_notes:"Cómo leer, y límites", h_sources:"Fuentes", h_model:"Modelo", h_assume:"Supuestos de los cálculos y créditos de los datos",
+ v_form:"Forma urbana", v_surf:"Superficies de los edificios", v_ground:"Sol en el suelo", v_plant:"Escenario de plantación", v_bus:"Sombra en las paradas de bus", v_svi:"Cielo visible", v_gvi:"Verde visible", v_solar:"Sol en el año",
+ k_form:"Geometría urbana", k_surf:"Sol en techos y muros", k_ground:"Irradiancia instantánea", k_plant:"Escenario de plantación", k_bus:"Sombra para quien espera", k_svi:"Apertura del cielo", k_gvi:"Vegetación a la vista", k_solar:"Sol acumulado",
+ q_form:"¿Cómo dan forma los edificios a este barrio?", q_surf:"¿Cuándo llega el sol a cada cara de un edificio?", q_ground:"¿Dónde llega el sol al nivel del peatón?", q_plant:"¿Cuánta sombra darían {n} árboles más?", q_bus:"¿Dónde darían sombra seis árboles a las paradas de bus?", q_svi:"¿Cuánto cielo ve un peatón?", q_gvi:"¿Cuánto verde ve un peatón?", q_solar:"¿Cuánto sol recibe el suelo en un año?",
+ d_form:"Gire el modelo de {a}. El edificio más alto del recorte llega a {h} m. Seleccione un techo, un muro o una copa para ver la altura.",
+ d_surf:"Seleccione un techo o un muro. Mueva el control para seguir el sol de las {h0} a las {h1}, o cambie entre el {d0} y el {d1} para comparar la misma hora. El total de enero muestra la energía acumulada en el mes, hasta {e} kWh/m² en este recorte.",
+ d_ground:"{d}, {t}, a 1,5 m del suelo. El archivo climático de {s} da {dni} W/m² de irradiancia directa normal y {dhi} W/m² de difusa horizontal para esa hora, con el sol a {el}° de altura. Seleccione una celda para ver el efecto de la sombra en el lugar.",
+ d_night:"{d}, {t}: el sol está bajo el horizonte a esa hora.",
+ d_plant:"Compare la misma hora antes y después de agregar {n} árboles hipotéticos de 10 m. El {d}, a las {t}, el modelo reduce la irradiancia en al menos 5 W/m² en {c} celdas abiertas. Cambie a Diferencia y seleccione una celda para ver la variación.",
+ d_bus:"{d}, a 1,5 m del suelo. Plan A: los seis árboles del escenario de plantación, repartidos por el barrio. Plan B: tres árboles cerca de cada parada. Las celdas resaltadas reciben al menos 100 W/m² menos de sol que antes de plantar, a la misma hora.",
  d_svi:"Fracción del cielo visible para un peatón, en todo el hemisferio sobre él (0 = nada, 1 = cielo abierto). Valores bajos indican calles cerradas por edificios o copas.",
  d_gvi:"Fracción del campo visual horizontal de un peatón (30° bajo a 30° sobre el horizonte) ocupada por vegetación (0 a 1).",
  d_solar:"Irradiación solar global acumulada en un año típico, a nivel del peatón, con la sombra de edificios y árboles.",
- u_solar:"kWh/m² por año", low:"bajo", high:"alto", novalue:"Sin valor (edificios, agua)",
- view_top:"Vista superior", view_reset:"Vista inicial", zoom_in:"Acercar", zoom_out:"Alejar",
- hint:"Arrastre para girar · rueda para acercar · Shift + arrastre para mover · flechas del teclado",
- scale:"1 vóxel = {m} m · recorte de {s} m × {s} m",
- loading:"Cargando {c}…", nodata:"Aún no hay ciudades generadas. Ejecute build.py.", nowebgl:"Este navegador no ofrece WebGL 2, necesario para el modelo 3D.",
- canvas:"Modelo 3D en vóxeles de {c}, {a}. Capa: {l}.",
+ show_trees:"Mostrar árboles", show_solids:"Mostrar edificios y copas", extent:"Extensión del mapa", zone0:"Todo el barrio · dos paradas", date:"Fecha", local_time:"Hora local",
+ m_hourly:"Irradiancia por hora", m_jan:"Total de enero", m_before:"Antes", m_after:"Con árboles", m_change:"Diferencia", m_surf:"Medida en las superficies", m_plant:"Escenario de árboles",
+ rot_l:"Girar a la izquierda", rot_r:"Girar a la derecha", view_top:"Vista superior", view_reset:"Vista inicial", zoom_in:"Acercar", zoom_out:"Alejar",
+ help3d:"Arrastre para girar · rueda para acercar · Shift + arrastre para mover · seleccione una superficie para ver valores",
+ helpplan:"Arrastre para mover · rueda para acercar · seleccione una celda para ver valores",
+ helpdual:"Arrastre uno de los mapas para girar los dos · rueda o dos dedos para acercar",
+ keys:"Las flechas mueven o giran, + y − acercan y alejan, Home vuelve a la vista inicial y Enter consulta el centro.",
+ hint_views:"Elija un análisis, o use las flechas izquierda y derecha del teclado fuera de los mapas.",
+ cell:"Celda", r_bh:"Altura del edificio", r_tree:"Copa de árbol", r_elev:"Elevación", r_ground:"Suelo", r_under:"Subsuelo", novalue:"Sin valor",
+ s_roof:"Techo", s_north:"Muro norte", s_east:"Muro este", s_south:"Muro sur", s_west:"Muro oeste",
+ lg_bld:"Edificio", lg_tree:"Árbol", lg_surfflux:"Irradiancia en la superficie", lg_jan:"Energía en enero", lg_flux:"Irradiancia en el suelo", lg_delta:"Con árboles − antes", lg_local:"escala de este recorte", lg_new:"Árboles propuestos", lg_none:"Sin valor (edificios, agua)", lg_gain:"Reducción de sol ≥ 100 W/m²", lg_prop:"Árbol propuesto · 10 m", lg_canopy:"Copa existente", lg_ring:"30 m alrededor de la parada", low:"bajo", high:"alto", u_solar:"kWh/m² por año",
+ p_a:"A. Seis árboles repartidos por el barrio", p_b:"B. Tres árboles cerca de cada parada", p_either:"a menos de 30 m de alguna parada", p_this:"a menos de 30 m de esta parada", p_total:"En todo el barrio: {v} m²", p_read:"Irradiancia en la parada: {a} → {b} W/m²",
+ scale3d:"1 vóxel = {m} m · recorte de {s} m × {s} m",
+ loading:"Cargando {c}…", loadingsun:"Cargando los cálculos de sol de {c}…", nodata:"Aún no hay ciudades generadas. Ejecute build.py.", nowebgl:"Este navegador no ofrece WebGL 2, necesario para el modelo 3D.",
+ canvas:"{v}: {c}, {a}.",
  s_bld:"Edificios", s_maxh:"Altura máxima", s_meanh:"Altura media (por área)", s_built:"Área ocupada por edificios", s_tree:"Área bajo copa de árboles",
  s_svi:"Cielo visible medio", s_gvi:"Verde visible medio", s_solar:"Sol medio en el peatón", s_elev:"Elevación del terreno",
+ method:"Celdas de {m} m · {s} m × {s} m · relieve incluido. Las alturas, el clima y los supuestos de plantación se describen abajo.",
  n_sample:"Cada modelo es un recorte de {s} m × {s} m en un área central. No representa la ciudad entera y no sirve para comparar ciudades.",
  n_height:"Alturas de los edificios: valor declarado en OpenStreetMap cuando existe; en los demás, estimación por satélite del Global Building Atlas.", n_default:"{d} de {n} edificios quedaron sin ninguna de las dos y usan la altura por defecto de VoxCity.",
  n_tree:"Árboles: altura de copa estimada por satélite (Meta y WRI, resolución de 1 m). Pueden faltar árboles de calle pequeños.",
- n_sim:"Simulaciones calculadas a {h} m del suelo. Sol: suma de un año típico del archivo climático de la estación más cercana ({e}).",
- n_res:"Resolución de {m} m: los detalles menores (marquesinas, retiros, techos) no aparecen.",
- tip_b:"Edificio", tip_t:"Árbol", tip_g:"Subsuelo", tip_h:"Altura", tip_c:"Copa", tip_e:"Elevación",
- foot:"Hecho con <a href=\"https://github.com/kunifujiwara/VoxCity\">VoxCity</a> {v}. Para agregar una ciudad, edite <code>cities.json</code> y ejecute <code>build.py</code>. Modelo completo de esta ciudad: <a href=\"{h5}\">{id}.h5</a>.",
+ n_hour:"Cada hora mostrada es una hora real del archivo climático de año típico ({e}), con las nubes de ese día. Un mediodía nublado muestra poca diferencia entre sol y sombra: pruebe otras horas y la otra fecha.",
+ n_plant:"Los árboles propuestos son hipotéticos y sirven para ilustrar el efecto de la sombra en suelo abierto. La propiedad del terreno, el ancho de la acera, las redes subterráneas y la viabilidad de la plantación requieren verificación local.",
+ n_res:"Resolución de {m} m: los detalles menores (marquesinas, retiros, forma de los techos) no aparecen. Cada cara de muro recibe un solo valor por celda, el promedio de la parte expuesta.",
+ a_dates:"Fechas de estudio: {d0} y {d1} de un año típico. Horas de {h0} a {h1}, hora legal local, sin horario de verano. El día de referencia de esta área es el {r}: de los dos, el que tiene más sol directo entre las 12 y las 17 h en el archivo climático.",
+ a_surf:"Techos y muros: irradiancia global en cada cara expuesta, calculada por VoxCity con cielo difuso isotrópico y sombra de edificios y árboles. El total de enero suma todas las horas del mes.",
+ a_ground:"Suelo: irradiancia global horizontal a 1,5 m, igual a la de VoxCity (directa con sombra, más difusa por la fracción de cielo visible). Valores guardados en pasos de 5 W/m².",
+ a_trees:"Los árboles existentes y propuestos dejan pasar parte de la luz, según el valor por defecto de VoxCity (coeficiente de extinción 0,6 y densidad de área foliar 1,0 por metro). La luz reflejada y los obstáculos fuera del recorte no entran en el cálculo.",
+ a_sites:"Escenario de plantación: {n} árboles de 10 m, con copa de 5 m a 10 m de altura sobre cinco celdas, en los puntos de suelo abierto que más sol reciben en el día de referencia, a no menos de 150 m entre sí y a 40 m del borde. Se excluyen vías, agua, edificios y copas existentes.",
+ a_bus:"Paradas de bus: de las {c} paradas con nombre en OpenStreetMap dentro del recorte, las dos con más sol a las 14 h del día de referencia, a no menos de 150 m una de otra. El plan B pone tres árboles a no más de 50 m de cada parada, en las celdas elegibles más cercanas, a no menos de 20 m entre sí. Las áreas cuentan celdas de 5 m sin edificio ni agua. El límite de 100 W/m² es un valor de comparación, no una norma.",
+ a_nobus:"No hay paradas de bus con nombre en OpenStreetMap dentro de este recorte; por eso el análisis de paradas no aparece aquí.",
+ a_credit:"La estructura de esta página (preguntas por análisis, control de fecha y hora, escenario de plantación y sombra en paradas de bus) sigue la demostración pública \"Sunlight across neighborhoods\" hecha con VoxCity para Seúl y otras ciudades. El código y los datos de esta página se rehicieron para las áreas de América Latina y el Caribe.",
+ loc_area:"Área de estudio", loc_title:"Mapa de ubicación", loc_in:"Acercar el mapa de ubicación", loc_out:"Alejar el mapa de ubicación", loc_home:"Recentrar", loc_hint:"Arrastre para mover · rueda o dos dedos para acercar",
+ loc_desc:"El contorno naranja marca el área de estudio en {a}. Las flechas mueven el mapa, + y − acercan y alejan, Home vuelve al área de estudio.",
+ loc_credit:"© colaboradores de OpenStreetMap (ODbL), datos del {d}",
+ foot:"Hecho con <a href=\"https://github.com/kunifujiwara/VoxCity\">VoxCity</a>. Para agregar una ciudad, edite <code>cities.json</code> y ejecute <code>build.py</code>. Modelo completo de esta ciudad: <a href=\"{h5}\">{id}.h5</a>.",
  lc:["","Suelo desnudo","Pastizal","Arbustos","Agricultura","Arboleda","Musgo","Humedal","Manglar","Agua","Nieve","Área urbanizada","Vía","Edificio","Sin dato"]
 },
 en:{
- tag:"3D voxel models of central districts in Latin American and Caribbean cities, generated from open data with VoxCity.",
- h_cities:"Cities", h_layers:"Layers", h_legend:"Legend", h_stats:"Numbers for this sample", h_notes:"How to read it, and limits", h_sources:"Sources",
- show_trees:"Show trees",
- l_model:"3D model", l_svi:"Sky view", l_gvi:"Green view", l_solar:"Sun over a year",
+ project:"VoxCity LAC · Urban form and sunlight", title:"Sunlight in central districts", language:"Language",
+ h_cities:"Study area", steps:"Analysis views", count:"View", h_stats:"Numbers for this sample", h_notes:"How to read it, and limits", h_sources:"Sources", h_model:"Model", h_assume:"Model assumptions and data credits",
+ v_form:"Urban form", v_surf:"Building surfaces", v_ground:"Ground sunlight", v_plant:"Planting scenario", v_bus:"Bus stop shade", v_svi:"Sky view", v_gvi:"Green view", v_solar:"Sun over a year",
+ k_form:"Urban geometry", k_surf:"Sunlight on roofs and walls", k_ground:"Instantaneous irradiance", k_plant:"Planting scenario", k_bus:"Shade for people waiting", k_svi:"Sky openness", k_gvi:"Vegetation in view", k_solar:"Accumulated sunlight",
+ q_form:"How do the buildings frame this neighborhood?", q_surf:"When does sunlight reach each side of a building?", q_ground:"Where does sunlight reach the pedestrian level?", q_plant:"How much shade would {n} added trees provide?", q_bus:"Where would six trees shade the bus stops?", q_svi:"How much sky can a pedestrian see?", q_gvi:"How much green can a pedestrian see?", q_solar:"How much sun does the ground get in a year?",
+ d_form:"Rotate the model of {a}. The tallest building in this sample reaches {h} m. Select a roof, a wall or a tree crown to see its height.",
+ d_surf:"Select a roof or a wall. Move the slider to follow its sunlight from {h0} to {h1}, or switch between {d0} and {d1} to compare the same hour. The January total shows the energy accumulated over the month, up to {e} kWh/m² in this sample.",
+ d_ground:"{d}, {t}, 1.5 m above ground. The {s} weather file gives {dni} W/m² direct normal and {dhi} W/m² diffuse horizontal irradiance for that hour, with the sun {el}° above the horizon. Select a cell to see the effect of local shade.",
+ d_night:"{d}, {t}: the sun is below the horizon at that hour.",
+ d_plant:"Compare the same hour before and after adding {n} hypothetical 10 m trees. On {d} at {t}, the model reduces irradiance by at least 5 W/m² in {c} open cells. Switch to Change and select a cell to see the difference.",
+ d_bus:"{d}, 1.5 m above ground. Plan A: the six trees of the planting scenario, spread across the neighborhood. Plan B: three trees near each stop. Highlighted cells receive at least 100 W/m² less sunlight than before planting, at the same hour.",
  d_svi:"Share of the sky a pedestrian can see across the whole hemisphere above (0 = none, 1 = open sky). Low values mean streets enclosed by buildings or tree crowns.",
  d_gvi:"Share of a pedestrian's horizontal field of view (30° below to 30° above the horizon) taken up by vegetation (0 to 1).",
  d_solar:"Global solar irradiation accumulated over a typical year at pedestrian level, with shade from buildings and trees.",
- u_solar:"kWh/m² per year", low:"low", high:"high", novalue:"No value (buildings, water)",
- view_top:"Top view", view_reset:"Initial view", zoom_in:"Zoom in", zoom_out:"Zoom out",
- hint:"Drag to rotate · scroll to zoom · Shift + drag to pan · arrow keys",
- scale:"1 voxel = {m} m · {s} m × {s} m sample",
- loading:"Loading {c}…", nodata:"No city has been built yet. Run build.py.", nowebgl:"This browser does not offer WebGL 2, which the 3D model needs.",
- canvas:"3D voxel model of {c}, {a}. Layer: {l}.",
+ show_trees:"Show trees", show_solids:"Show buildings and tree crowns", extent:"Map extent", zone0:"Whole neighborhood · both stops", date:"Date", local_time:"Local time",
+ m_hourly:"Hourly irradiance", m_jan:"January total", m_before:"Baseline", m_after:"With trees", m_change:"Change", m_surf:"Building surface measure", m_plant:"Tree scenario",
+ rot_l:"Rotate left", rot_r:"Rotate right", view_top:"Top view", view_reset:"Reset view", zoom_in:"Zoom in", zoom_out:"Zoom out",
+ help3d:"Drag to rotate · scroll to zoom · Shift + drag to pan · select a surface for values",
+ helpplan:"Drag to pan · scroll to zoom · select a cell for values",
+ helpdual:"Drag either map to rotate both · scroll or pinch to zoom",
+ keys:"Arrow keys move or rotate, + and − zoom, Home resets the view and Enter inspects the centre.",
+ hint_views:"Select a view, or use the left and right arrow keys outside the maps.",
+ cell:"Cell", r_bh:"Building height", r_tree:"Tree canopy", r_elev:"Elevation", r_ground:"Ground", r_under:"Below ground", novalue:"No value",
+ s_roof:"Roof", s_north:"North wall", s_east:"East wall", s_south:"South wall", s_west:"West wall",
+ lg_bld:"Building", lg_tree:"Tree", lg_surfflux:"Surface irradiance", lg_jan:"January energy", lg_flux:"Ground irradiance", lg_delta:"With trees − baseline", lg_local:"local scale", lg_new:"Proposed trees", lg_none:"No value (buildings, water)", lg_gain:"Sunlight reduction ≥ 100 W/m²", lg_prop:"Proposed tree · 10 m", lg_canopy:"Existing canopy", lg_ring:"30 m around a stop", low:"low", high:"high", u_solar:"kWh/m² per year",
+ p_a:"A. Six trees across the neighborhood", p_b:"B. Three trees near each stop", p_either:"within 30 m of either stop", p_this:"within 30 m of this stop", p_total:"Across the neighborhood: {v} m²", p_read:"Irradiance at the stop: {a} → {b} W/m²",
+ scale3d:"1 voxel = {m} m · {s} m × {s} m sample",
+ loading:"Loading {c}…", loadingsun:"Loading the sunlight results for {c}…", nodata:"No city has been built yet. Run build.py.", nowebgl:"This browser does not offer WebGL 2, which the 3D model needs.",
+ canvas:"{v}: {c}, {a}.",
  s_bld:"Buildings", s_maxh:"Tallest building", s_meanh:"Mean height (by area)", s_built:"Area covered by buildings", s_tree:"Area under tree canopy",
  s_svi:"Mean sky view", s_gvi:"Mean green view", s_solar:"Mean sun at pedestrian level", s_elev:"Terrain elevation",
+ method:"{m} m cells · {s} m × {s} m · terrain included. Heights, weather and planting assumptions are described below.",
  n_sample:"Each model is a {s} m × {s} m sample of a central area. It does not represent the whole city and is not meant for comparing cities.",
  n_height:"Building heights: the value tagged in OpenStreetMap where there is one; otherwise a satellite estimate from the Global Building Atlas.", n_default:"{d} of {n} buildings had neither and use VoxCity's default height.",
  n_tree:"Trees: canopy height estimated from satellite imagery (Meta and WRI, 1 m resolution). Small street trees may be missing.",
- n_sim:"Simulations computed {h} m above ground. Sun: the sum over a typical year from the nearest weather station file ({e}).",
- n_res:"{m} m resolution: smaller details (awnings, setbacks, roof shapes) do not show.",
- tip_b:"Building", tip_t:"Tree", tip_g:"Below ground", tip_h:"Height", tip_c:"Canopy", tip_e:"Elevation",
- foot:"Made with <a href=\"https://github.com/kunifujiwara/VoxCity\">VoxCity</a> {v}. To add a city, edit <code>cities.json</code> and run <code>build.py</code>. Full model for this city: <a href=\"{h5}\">{id}.h5</a>.",
+ n_hour:"Each hour shown is a real hour of the typical-year weather file ({e}), with that day's clouds. An overcast noon shows little difference between sun and shade: try other hours and the other date.",
+ n_plant:"The proposed trees are hypothetical and illustrate the effect of shade on open ground. Land ownership, sidewalk width, underground utilities and planting feasibility need local review.",
+ n_res:"{m} m resolution: smaller details (awnings, setbacks, roof shapes) do not show. Each wall face gets a single value per cell, the mean over its exposed part.",
+ a_dates:"Study dates: {d0} and {d1} of a typical year. Hours {h0} to {h1}, local standard time, no daylight saving. The reference day for this area is {r}: of the two, the one with more direct sun between 12:00 and 17:00 in the weather file.",
+ a_surf:"Roofs and walls: global irradiance on each exposed face, computed by VoxCity with an isotropic diffuse sky and shade from buildings and trees. The January total sums every hour of the month.",
+ a_ground:"Ground: global horizontal irradiance at 1.5 m, the same as VoxCity's (shaded direct, plus diffuse times the sky view factor). Values are stored in 5 W/m² steps.",
+ a_trees:"Existing and proposed trees let part of the light through, using VoxCity's defaults (extinction coefficient 0.6 and leaf area density 1.0 per metre). Reflected light and obstructions beyond the sample are left out.",
+ a_sites:"Planting scenario: {n} trees 10 m tall, with a crown from 5 m to 10 m over five cells, on the open ground that gets most sun on the reference day, at least 150 m apart and 40 m from the edge. Roads, water, buildings and existing canopy are excluded.",
+ a_bus:"Bus stops: of the {c} named stops OpenStreetMap has inside the sample, the two with most sun at 14:00 on the reference day, at least 150 m apart. Plan B places three trees within 50 m of each stop, on the nearest eligible cells at least 20 m apart. Areas count 5 m cells with no building or water. The 100 W/m² cutoff is a comparison threshold, not a standard.",
+ a_nobus:"OpenStreetMap has no named bus stops inside this sample, so the bus stop view is not offered here.",
+ a_credit:"The structure of this page (a question per view, date and hour controls, the planting scenario and bus stop shade) follows the public demo \"Sunlight across neighborhoods\" made with VoxCity for Seoul and other cities. The code and data on this page were rebuilt for areas in Latin America and the Caribbean.",
+ loc_area:"Study area", loc_title:"Location map", loc_in:"Zoom in on the location map", loc_out:"Zoom out on the location map", loc_home:"Recenter", loc_hint:"Drag to move · scroll or pinch to zoom",
+ loc_desc:"The orange outline marks the study area in {a}. Arrow keys move the map, + and − zoom, Home returns to the study area.",
+ loc_credit:"© OpenStreetMap contributors (ODbL), data of {d}",
+ foot:"Made with <a href=\"https://github.com/kunifujiwara/VoxCity\">VoxCity</a>. To add a city, edit <code>cities.json</code> and run <code>build.py</code>. Full model for this city: <a href=\"{h5}\">{id}.h5</a>.",
  lc:["","Bare land","Rangeland","Shrub","Agriculture","Tree cover","Moss","Wetland","Mangrove","Water","Snow","Developed","Road","Building","No data"]
 }};
 const LOCALE = {pt:"pt-BR", es:"es-AR", en:"en-US"};
@@ -230,15 +421,20 @@ const SOURCE_ROLE = {
  en:{building_source:"Buildings", building_complementary_source:"Complementary heights", land_cover_source:"Land cover", canopy_height_source:"Canopy height", dem_source:"Terrain", epw:"Weather (EPW)"}
 };
 
-/* ---------- colours ---------- */
+/* ================= colours ================= */
 const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
 const LC_HEX = ["#BDBDBD","#C9B48A","#B9D08B","#9DB56B","#D9D27A","#6FA55B","#A9C7A0","#7FB8B0","#4E8A6B","#6FA8DC","#F2F5F7","#CBC6BB","#7F8187","#C9C6C0","#BDBDBD"];
 const LC = LC_HEX.map(hex);
-const C = {bld:hex("#F3EFE7"), bldSim:hex("#E4E4E4"), soil:hex("#8A7A68"), soilSim:hex("#9A9A9A"), tree:hex("#3E8E4A"), flat:hex("#C8C8C8")};
+const LC_SOFT = LC.map(c => c.map(v => Math.round(v + (245 - v) * .55)));          // muted ground under a data layer
+const HEX = {bld:"#F3EFE7", tree:"#3E8E4A", none:"#C8C8C8", plan:"#6B7686", gain:"#1F5CA8", prop:"#E8862E", foot:"#D8D2C6"};
+const C = {bld:hex(HEX.bld), bldSim:hex("#E4E4E4"), soil:hex("#8A7A68"), soilSim:hex("#9A9A9A"), tree:hex(HEX.tree), flat:hex(HEX.none),
+           plan:hex(HEX.plan), gain:hex(HEX.gain), prop:hex(HEX.prop), foot:hex(HEX.foot)};
 const RAMPS = {
  svi:["#0A2A5E","#1F5CA8","#5F8DC6","#9DB6D9","#EEF3FA"],
  gvi:["#F5F2E8","#BFDB9A","#86BF70","#3A9547","#12602C"],
- solar:["#1B1044","#6B1F7B","#C43C6E","#F8875B","#FCE7A1"]
+ solar:["#1B1044","#6B1F7B","#C43C6E","#F8875B","#FCE7A1"],
+ heat:["#1B1044","#6B1F7B","#C43C6E","#F8875B","#FCE7A1"],
+ delta:["#0A2A5E","#1F5CA8","#5F8DC6","#9DB6D9","#F1F3F6"]
 };
 function lut(stops){
   const s = stops.map(hex), out = [];
@@ -248,21 +444,33 @@ function lut(stops){
   }
   return out;
 }
-const LUTS = {svi:lut(RAMPS.svi), gvi:lut(RAMPS.gvi), solar:lut(RAMPS.solar)};
+const LUTS = {}; for(const k in RAMPS) LUTS[k] = lut(RAMPS[k]);
+const ramp = (name, f) => LUTS[name][Math.max(0, Math.min(254, Math.round(f*254)))];
 
-/* ---------- state ---------- */
+/* ================= state ================= */
 const $ = s => document.querySelector(s);
 const CITIES = window.VOXLAC_CITIES || [];
-const LAYERS = ["model","svi","gvi","solar"];
-const state = {city:null, layer:"model", lang:"pt", trees:true};
-const cache = {};
-let current = null;          // decoded data of the city on screen
-let mesh = null;             // GL buffers
+const ALL_VIEWS = ["form","surf","ground","plant","bus","svi","gvi","solar"];
+const MODE = {form:"3d", surf:"3d", ground:"plan", plant:"plan", bus:"dual", svi:"3d", gvi:"3d", solar:"3d"};
+const NEEDS_SUN = {surf:1, ground:1, plant:1, bus:1};
+const SIDES = ["roof","north","east","south","west"];
+const state = {city:null, view:"form", lang:"pt", trees:true, date:null, hour:12, surfMode:"hourly", plantMode:"after", busHour:14, zone:0, solids:true};
+const cache = {}, sunCache = {};
+let current = null, sun = null;      // decoded data of the city on screen
+let scene = null;                    // GL buffers of what is drawn
+let selected = null, hover = null;
 const t = k => T[state.lang][k];
 const fill = (s,o) => s.replace(/\{(\w+)\}/g,(m,k)=> o[k]!==undefined ? o[k] : m);
 const num = (v,d=0) => new Intl.NumberFormat(LOCALE[state.lang],{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const viewsOf = meta => ALL_VIEWS.filter(v => v!=="bus" || (meta.sun && meta.sun.bus_stops && meta.sun.bus_stops.length===2));
+const hourText = h => String(h).padStart(2,"0")+":00";
+function dateText(d){
+  const [m,day] = d.split("-").map(Number);
+  return new Intl.DateTimeFormat(LOCALE[state.lang],{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(2025,m-1,day)));
+}
 
-/* ---------- data ---------- */
+/* ================= data ================= */
 async function inflate(b64, Type){
   const bin = atob(b64), u8 = new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
@@ -276,59 +484,156 @@ async function getCity(id){
   if(cache[id]) return cache[id];
   if(!(window.VOXLAC && window.VOXLAC[id])) await loadScript("data/"+id+".js");
   const d = window.VOXLAC[id];
-  const [vox,bh,ch,dem,lc,svi,gvi,solar] = await Promise.all([
-    inflate(d.vox,Int8Array), inflate(d.bh,Uint16Array), inflate(d.ch,Uint16Array), inflate(d.dem,Uint16Array), inflate(d.lc,Uint8Array),
+  const [vox,bh,ch,dem,svi,gvi,solar] = await Promise.all([
+    inflate(d.vox,Int8Array), inflate(d.bh,Uint16Array), inflate(d.ch,Uint16Array), inflate(d.dem,Uint16Array),
     inflate(d.layers.svi.data,Uint8Array), inflate(d.layers.gvi.data,Uint8Array), inflate(d.layers.solar.data,Uint8Array)]);
-  const meta = CITIES.find(c=>c.id===id);
-  return cache[id] = {meta, vox, bh, ch, dem, lc, layers:{
+  const meta = CITIES.find(c=>c.id===id), [ni,nj,nk] = meta.shape;
+  const gk = new Uint8Array(ni*nj);                    // ground voxels at the bottom of each column
+  for(let c=0;c<ni*nj;c++){ let k=0; while(k<nk && (vox[c*nk+k]===-1 || vox[c*nk+k]>0)) k++; gk[c]=k; }
+  return cache[id] = {meta, vox, bh, ch, dem, gk, locator:d.locator, layers:{
     svi:{max:d.layers.svi.max,data:svi}, gvi:{max:d.layers.gvi.max,data:gvi}, solar:{max:d.layers.solar.max,data:solar}}};
 }
-
-/* ---------- meshing: one quad per exposed voxel face ---------- */
-class Quads{
-  constructor(){ this.cap=1<<16; this.pos=new Uint16Array(this.cap*16); this.col=new Uint8Array(this.cap*16); this.n=0; }
-  add(x0,y0,z0,x1,y1,z1,x2,y2,z2,x3,y3,z3,c,shade){
-    if(this.n===this.cap){ this.cap*=2; const p=new Uint16Array(this.cap*16); p.set(this.pos); this.pos=p; const q=new Uint8Array(this.cap*16); q.set(this.col); this.col=q; }
-    const o=this.n*16, P=this.pos, Q=this.col;
-    P[o]=x0;P[o+1]=y0;P[o+2]=z0; P[o+4]=x1;P[o+5]=y1;P[o+6]=z1; P[o+8]=x2;P[o+9]=y2;P[o+10]=z2; P[o+12]=x3;P[o+13]=y3;P[o+14]=z3;
-    const r=c[0]*shade, g=c[1]*shade, b=c[2]*shade;
-    for(let v=0;v<4;v++){ Q[o+v*4]=r; Q[o+v*4+1]=g; Q[o+v*4+2]=b; Q[o+v*4+3]=255; }
-    this.n++;
+async function getSun(id){
+  if(sunCache[id]) return sunCache[id];
+  if(!(window.VOXLAC_SUN && window.VOXLAC_SUN[id])) await loadScript("data/"+id+".sun.js");
+  const d = window.VOXLAC_SUN[id], meta = CITIES.find(c=>c.id===id), n = meta.shape[0]*meta.shape[1];
+  const slots = cells => { const s = new Int32Array(n).fill(-1); for(let k=0;k<cells.length;k++) s[cells[k]] = k; return s; };
+  const sides = {};
+  await Promise.all(SIDES.map(async name => {
+    const S = d.surface.sides[name], cells = await inflate(S.cells,Uint32Array), hourly = {};
+    for(const dt of d.dates) hourly[dt] = await inflate(S.hourly[dt],Uint8Array);
+    sides[name] = {cells, slot:slots(cells), count:cells.length, jan:await inflate(S.jan,Uint16Array), hourly};
+  }));
+  const gcells = await inflate(d.ground.cells,Uint32Array), ghour = {}, frames = {};
+  for(const dt of d.dates){
+    ghour[dt] = await inflate(d.ground.hourly[dt],Uint8Array);
+    frames[dt] = await Promise.all(d.planting.frames[dt].map(async f => ({n:f.n, pos:await inflate(f.pos,Uint32Array), val:await inflate(f.val,Uint8Array)})));
   }
+  return sunCache[id] = {dates:d.dates, hours:d.hours, step:d.step, ref:d.ref_date, weather:d.weather,
+    surface:{max:d.surface.max_flux, maxJan:d.surface.max_jan_kwh, sides},
+    ground:{max:d.ground.max_flux, cells:gcells, slot:slots(gcells), count:gcells.length, hourly:ghour},
+    planting:{sites:d.planting.sites, crown:d.planting.crown, maxRed:d.planting.max_reduction, frames},
+    bus:d.bus};
 }
-function buildQuads(c, layer){
-  const [ni,nj,nk] = c.meta.shape, V = c.vox, sim = layer!=="model";
-  const L = sim ? c.layers[layer].data : null, LUT = sim ? LUTS[layer] : null;
-  const solid = new Quads(), trees = new Quads(), present = new Set();
+const hourIndex = () => sun.hours.indexOf(state.hour);
+function surfValue(cell, side){                       // W/m2, or kWh/m2 for the January total; null when there is none
+  const S = sun.surface.sides[SIDES[side]]; if(!S) return null;
+  const k = S.slot[cell]; if(k<0) return null;
+  if(state.surfMode==="jan") return S.jan[k]/10;
+  const q = S.hourly[state.date][hourIndex()*S.count+k];
+  return q===255 ? null : q*sun.step;
+}
+let afterMap = null, afterKey = "";
+function groundValue(cell, after){                    // W/m2 at 1.5 m, before or after the planting scenario
+  const G = sun.ground, k = G.slot[cell]; if(k<0) return null;
+  const hi = hourIndex();
+  if(after){
+    const key = state.date+"/"+hi;
+    if(key!==afterKey){ const f = sun.planting.frames[state.date][hi]; afterMap = new Map(); for(let p=0;p<f.pos.length;p++) afterMap.set(f.pos[p], f.val[p]); afterKey = key; }
+    const a = afterMap.get(k);
+    if(a!==undefined) return a===255 ? null : a*sun.step;
+  }
+  const q = G.hourly[state.date][hi*G.count+k];
+  return q===255 ? null : q*sun.step;
+}
+
+/* ================= meshing ================= */
+class Quads{
+  constructor(){ this.cap=1<<14; this.pos=new Uint16Array(this.cap*16); this.col=new Uint8Array(this.cap*16); this.ref=new Int32Array(this.cap); this.n=0; }
+  add(x0,y0,z0,x1,y1,z1,x2,y2,z2,x3,y3,z3,c,shade,ref){
+    if(this.n===this.cap){ this.cap*=2; const p=new Uint16Array(this.cap*16); p.set(this.pos); this.pos=p; const q=new Uint8Array(this.cap*16); q.set(this.col); this.col=q; const r=new Int32Array(this.cap); r.set(this.ref); this.ref=r; }
+    const o=this.n*16, P=this.pos;
+    P[o]=x0;P[o+1]=y0;P[o+2]=z0; P[o+4]=x1;P[o+5]=y1;P[o+6]=z1; P[o+8]=x2;P[o+9]=y2;P[o+10]=z2; P[o+12]=x3;P[o+13]=y3;P[o+14]=z3;
+    this.ref[this.n] = ref===undefined ? -1 : ref;
+    this.paint(this.n, c, shade); this.n++;
+  }
+  paint(n,c,shade){ const Q=this.col, o=n*16, r=c[0]*shade, g=c[1]*shade, b=c[2]*shade;
+    for(let v=0;v<4;v++){ Q[o+v*4]=r; Q[o+v*4+1]=g; Q[o+v*4+2]=b; Q[o+v*4+3]=255; } }
+}
+const SHADE = [1, .72, .92, .84, .66, 1, .5];        // roof, north, east, south, west, ground top, underside
+/* One quad per exposed voxel face. Each quad remembers cell*8+code, so a data layer can repaint it:
+   codes 0 to 4 are a building's roof, north, east, south and west faces; 5 is the top of the ground. */
+function buildVoxels(c, o){
+  const [ni,nj,nk] = c.meta.shape, V = c.vox;
+  const ground = new Quads(), bld = new Quads(), trees = new Quads(), present = new Set();
   let ksum=0, kcnt=0;
   const at = (i,j,k) => k<0 ? -1 : (i<0||j<0||i>=ni||j>=nj||k>=nk) ? 0 : V[(i*nj+j)*nk+k];
   for(let i=0;i<ni;i++){ const z=ni-1-i;
-    for(let j=0;j<nj;j++){ const base=(i*nj+j)*nk;
+    for(let j=0;j<nj;j++){ const cell=i*nj+j, base=cell*nk;
       for(let k=0;k<nk;k++){
         const v = V[base+k]; if(v===0) continue;
-        const tree = v===-2, out = tree ? trees : solid;
+        const tree = v===-2, isB = v===-3, out = tree ? trees : isB ? bld : ground;
         const open = n => tree ? n===0 : (n===0 || n===-2);
-        let col, topCol;
-        if(tree) col = topCol = C.tree;
-        else if(v===-3) col = topCol = sim ? C.bldSim : C.bld;
-        else if(v===-1) col = topCol = sim ? C.soilSim : C.soil;
-        else if(!sim){ col = topCol = LC[v] || LC[14]; }
-        else { const q = L[i*nj+j]; col = C.flat; topCol = q===255 ? C.flat : LUT[q]; }
-        if(open(at(i,j,k+1))){ out.add(j,k+1,z, j,k+1,z+1, j+1,k+1,z+1, j+1,k+1,z, topCol, 1);
+        const paint = side => {
+          if(tree) return [C.tree, SHADE[side]];
+          if(isB){ const d = o.bld ? o.bld(cell, side) : null; return d ? [d,1] : [o.bldBase, SHADE[side]]; }
+          return [side===0 && v>0 ? o.ground(cell, v) : (v>0 ? o.side(v) : o.soil), SHADE[side]];
+        };
+        const ref = side => isB ? cell*8+side : (!tree && side===0 && v>0 ? cell*8+5 : -1);
+        const up = at(i,j,k+1);
+        if(open(up) || (o.underBld && !tree && !isB && up===-3)){ const [col,sh] = paint(0); out.add(j,k+1,z, j,k+1,z+1, j+1,k+1,z+1, j+1,k+1,z, col, sh, ref(0));
           if(v>0){ ksum+=k+1; kcnt++; present.add(v); } }
-        if(open(at(i,j,k-1))) out.add(j,k,z, j+1,k,z, j+1,k,z+1, j,k,z+1, col, .5);
-        if(open(at(i+1,j,k))) out.add(j,k,z, j,k+1,z, j+1,k+1,z, j+1,k,z, col, .72);
-        if(open(at(i-1,j,k))) out.add(j,k,z+1, j+1,k,z+1, j+1,k+1,z+1, j,k+1,z+1, col, .84);
-        if(open(at(i,j+1,k))) out.add(j+1,k,z, j+1,k+1,z, j+1,k+1,z+1, j+1,k,z+1, col, .92);
-        if(open(at(i,j-1,k))) out.add(j,k,z, j,k,z+1, j,k+1,z+1, j,k+1,z, col, .66);
+        if(open(at(i,j,k-1))){ const [col] = paint(6); out.add(j,k,z, j+1,k,z, j+1,k,z+1, j,k,z+1, col, SHADE[6], -1); }
+        if(open(at(i+1,j,k))){ const [col,sh] = paint(1); out.add(j,k,z, j,k+1,z, j+1,k+1,z, j+1,k,z, col, sh, ref(1)); }
+        if(open(at(i-1,j,k))){ const [col,sh] = paint(3); out.add(j,k,z+1, j+1,k,z+1, j+1,k+1,z+1, j,k+1,z+1, col, sh, ref(3)); }
+        if(open(at(i,j+1,k))){ const [col,sh] = paint(2); out.add(j+1,k,z, j+1,k+1,z, j+1,k+1,z+1, j+1,k,z+1, col, sh, ref(2)); }
+        if(open(at(i,j-1,k))){ const [col,sh] = paint(4); out.add(j,k,z, j,k,z+1, j,k+1,z+1, j,k+1,z, col, sh, ref(4)); }
       }
     }
   }
-  return {solid, trees, present, ground: kcnt ? ksum/kcnt : 0};
+  return {ground, bld, trees, present, level: kcnt ? ksum/kcnt : 0};
+}
+function buildFlat(c, colour){                        // plan views: one flat quad per cell
+  const [ni,nj] = c.meta.shape, q = new Quads();
+  for(let i=0;i<ni;i++){ const z=ni-1-i; for(let j=0;j<nj;j++){ const cell=i*nj+j; q.add(j,0,z, j,0,z+1, j+1,0,z+1, j+1,0,z, colour(cell), 1, cell*8+5); } }
+  return q;
+}
+function buildCrowns(c, cells){                       // proposed tree crowns: the voxel layer 5 m to 10 m above ground
+  const [ni,nj] = c.meta.shape, q = new Quads(), set = new Set(cells), ms = c.meta.meshsize;
+  const k0 = Math.round(5/ms), k1 = Math.round(10/ms);
+  for(const cell of cells){
+    const i = Math.floor(cell/nj), j = cell%nj, z = ni-1-i, a = c.gk[cell]+k0, b = c.gk[cell]+k1, col = C.prop;
+    q.add(j,b,z, j,b,z+1, j+1,b,z+1, j+1,b,z, col, 1);
+    q.add(j,a,z, j+1,a,z, j+1,a,z+1, j,a,z+1, col, .6);
+    if(!set.has(cell+nj)) q.add(j,a,z, j,b,z, j+1,b,z, j+1,a,z, col, .74);
+    if(!set.has(cell-nj)) q.add(j,a,z+1, j+1,a,z+1, j+1,b,z+1, j,b,z+1, col, .86);
+    if(!set.has(cell+1)) q.add(j+1,a,z, j+1,b,z, j+1,b,z+1, j+1,a,z+1, col, .94);
+    if(!set.has(cell-1)) q.add(j,a,z, j,a,z+1, j,b,z+1, j,b,z, col, .68);
+  }
+  return q;
 }
 
-/* ---------- WebGL ---------- */
-const canvas = $("#gl");
+/* ================= colour rules per view ================= */
+function surfColour(cell, side){
+  const v = surfValue(cell, side);
+  if(v===null) return C.flat;
+  return ramp("heat", v/(state.surfMode==="jan" ? janMax() : sun.surface.max));
+}
+const janMax = () => Math.max(10, Math.ceil(sun.surface.maxJan/10)*10);
+function planColour(cell){
+  if(current.bh[cell]>0) return C.plan;
+  const before = groundValue(cell,false);
+  if(before===null) return C.flat;
+  if(state.view==="plant" && state.plantMode!=="before"){
+    const after = groundValue(cell,true);
+    if(after===null) return C.flat;
+    if(state.plantMode==="change") return ramp("delta", 1+(after-before)/sun.planting.maxRed);
+    return ramp("heat", after/sun.ground.max);
+  }
+  return ramp("heat", before/sun.ground.max);
+}
+function voxelRules(view, gain){
+  const sim = view==="svi" || view==="gvi" || view==="solar";
+  if(sim){ const L = current.layers[view].data, U = LUTS[view];
+    return {bldBase:C.bldSim, soil:C.soilSim, side:()=>C.flat, ground:(cell)=>{ const q=L[cell]; return q===255 ? C.flat : U[q]; }}; }
+  if(view==="surf") return {bldBase:C.flat, soil:C.soilSim, side:v=>LC_SOFT[v]||LC_SOFT[14], ground:(cell,v)=>LC_SOFT[v]||LC_SOFT[14], bld:(cell,side)=> side<5 ? surfColour(cell,side) : null};
+  if(view==="bus") return {bldBase:C.bld, soil:C.soil, underBld:true, side:v=>LC_SOFT[v]||LC_SOFT[14],
+    ground:(cell,v)=> gain.has(cell) ? C.gain : current.bh[cell]>0 ? C.foot : (LC_SOFT[v]||LC_SOFT[14])};
+  return {bldBase:C.bld, soil:C.soil, side:v=>LC[v]||LC[14], ground:(cell,v)=>LC[v]||LC[14]};
+}
+
+/* ================= WebGL ================= */
+const canvas = $("#gl"), inkCanvas = $("#ink"), ink = inkCanvas.getContext("2d");
 const gl = canvas.getContext("webgl2",{antialias:true,alpha:false});
 let prog, uMvp, uAlpha;
 function initGL(){
@@ -346,21 +651,27 @@ function upload(q){
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,pb); gl.bufferData(gl.ARRAY_BUFFER,q.pos.subarray(0,q.n*16),gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,false,8,0);
-  const cb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,cb); gl.bufferData(gl.ARRAY_BUFFER,q.col.subarray(0,q.n*16),gl.STATIC_DRAW);
+  const cb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,cb); gl.bufferData(gl.ARRAY_BUFFER,q.col.subarray(0,q.n*16),gl.DYNAMIC_DRAW);
   gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1,4,gl.UNSIGNED_BYTE,true,4,0);
   const idx = new Uint32Array(q.n*6);
   for(let i=0;i<q.n;i++){ const o=i*6, b=i*4; idx[o]=b; idx[o+1]=b+1; idx[o+2]=b+2; idx[o+3]=b; idx[o+4]=b+2; idx[o+5]=b+3; }
   const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
   gl.bindVertexArray(null);
-  return {vao, count:q.n*6, bufs:[pb,cb,ib]};
+  return {vao, count:q.n*6, bufs:[pb,cb,ib], cb, q};
 }
-function freeMesh(){
-  if(!mesh) return;
-  for(const m of [mesh.solid, mesh.trees]){ m.bufs.forEach(b=>gl.deleteBuffer(b)); gl.deleteVertexArray(m.vao); }
-  mesh = null;
+function repaint(part, colour){                       // colour(cell, code) returns an rgb triple, or null to leave the quad alone
+  const q = part.q;
+  for(let n=0;n<q.n;n++){ const r = q.ref[n]; if(r<0) continue; const c = colour(r>>3, r&7); if(c) q.paint(n, c, 1); }
+  gl.bindBuffer(gl.ARRAY_BUFFER, part.cb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, q.col.subarray(0,q.n*16));
+}
+function freeScene(){
+  if(!scene) return;
+  const seen = new Set();
+  for(const p of scene.parts) for(const k of ["ground","bld","trees","added"]){ const m = p[k]; if(m && !seen.has(m)){ seen.add(m); m.bufs.forEach(b=>gl.deleteBuffer(b)); gl.deleteVertexArray(m.vao); } }
+  scene = null;
 }
 
-/* ---------- matrices (column-major) ---------- */
+/* ================= matrices (column-major) ================= */
 function persp(fovy,aspect,near,far){ const f=1/Math.tan(fovy/2), nf=1/(near-far);
   return [f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]; }
 function lookAt(e,c,u){
@@ -383,67 +694,164 @@ function invert(m){
           (a11*b07-a10*b09-a12*b06)*det,(a00*b09-a01*b07+a02*b06)*det,(a31*b01-a30*b03-a32*b00)*det,(a20*b03-a21*b01+a22*b00)*det];
 }
 const xform = (m,x,y,z) => { const w=m[3]*x+m[7]*y+m[11]*z+m[15];
-  return [(m[0]*x+m[4]*y+m[8]*z+m[12])/w, (m[1]*x+m[5]*y+m[9]*z+m[13])/w, (m[2]*x+m[6]*y+m[10]*z+m[14])/w]; };
+  return [(m[0]*x+m[4]*y+m[8]*z+m[12])/w, (m[1]*x+m[5]*y+m[9]*z+m[13])/w, (m[2]*x+m[6]*y+m[10]*z+m[14])/w, w]; };
 
-/* ---------- camera ---------- */
+/* ================= cameras ================= */
 const FOV = 35*Math.PI/180;
 const HOME = {az:-0.5, el:0.6};
-const cam = {az:HOME.az, el:HOME.el, dist:400, tx:0, ty:0, tz:0, fit:400};
-let dirty = true, mvp = null;
+const cam = {az:HOME.az, el:HOME.el, dist:400, tx:0, ty:0, tz:0, fit:400};    // orbit camera of the 3D views
+const flat = {cx:0, cz:0, zoom:1};                                           // top-down camera of the plan views
+let dirty = true, views = [];          // views: what was drawn last, [{mvp, rect}]
+const mode = () => MODE[state.view];
+function stageRects(){
+  const w = canvas.clientWidth, h = Math.max(1,canvas.clientHeight);
+  if(mode()!=="dual") return [{x:0,y:0,w,h}];
+  return w>=620 ? [{x:0,y:0,w:Math.floor(w/2)-1,h},{x:Math.ceil(w/2)+1,y:0,w:Math.floor(w/2)-1,h}]
+                : [{x:0,y:0,w,h:Math.floor(h/2)-1},{x:0,y:Math.ceil(h/2)+1,w,h:Math.floor(h/2)-1}];
+}
 function fitDistance(){
   if(!current) return 400;
-  const [ni,nj] = current.meta.shape, aspect = canvas.clientWidth/Math.max(1,canvas.clientHeight);
-  const fovx = 2*Math.atan(Math.tan(FOV/2)*aspect), R = 0.5*Math.hypot(ni,nj)*0.86;
+  const [ni,nj] = current.meta.shape, r = stageRects()[0], aspect = r.w/Math.max(1,r.h);
+  const fovx = 2*Math.atan(Math.tan(FOV/2)*aspect), R = 0.5*Math.hypot(ni,nj)*(aspect<1 ? 1.02 : 0.86);
   return R/Math.sin(Math.min(FOV,fovx)/2);
 }
 function homeView(top){
   if(!current) return;
   const [ni,nj] = current.meta.shape;
-  cam.tx = nj/2; cam.tz = ni/2; cam.ty = mesh ? mesh.ground : 0;
-  cam.fit = fitDistance(); cam.dist = cam.fit;
+  cam.fit = fitDistance();
+  if(mode()==="dual" && state.zone>0 && sun && sun.bus){
+    const s = sun.bus.stops[state.zone-1], ms = current.meta.meshsize;
+    cam.tx = s.x/ms; cam.tz = ni-s.y/ms; cam.ty = current.gk[s.i*nj+s.j]; cam.dist = cam.fit*.3;
+  } else { cam.tx = nj/2; cam.tz = ni/2; cam.ty = scene ? scene.level : 0; cam.dist = cam.fit; }
   cam.az = top ? 0 : HOME.az; cam.el = top ? 1.5607 : HOME.el;
+  flat.cx = nj/2; flat.cz = ni/2; flat.zoom = 1;
   dirty = true;
 }
-function computeMvp(){
-  const w = canvas.clientWidth, h = Math.max(1,canvas.clientHeight);
+function mvp3d(w,h){
   const eye = [cam.tx+cam.dist*Math.cos(cam.el)*Math.sin(cam.az), cam.ty+cam.dist*Math.sin(cam.el), cam.tz+cam.dist*Math.cos(cam.el)*Math.cos(cam.az)];
-  mvp = mul(persp(FOV, w/h, cam.dist*0.02, cam.dist*12), lookAt(eye,[cam.tx,cam.ty,cam.tz],[0,1,0]));
+  return mul(persp(FOV, w/h, cam.dist*0.02, cam.dist*12), lookAt(eye,[cam.tx,cam.ty,cam.tz],[0,1,0]));
+}
+function flatScale(w,h){ const [ni,nj] = current.meta.shape; return Math.min((w-24)/nj, (h-24)/ni)*flat.zoom; }   // pixels per cell
+function mvpFlat(w,h){
+  const s = flatScale(w,h), sx = 2*s/w, sy = 2*s/h;
+  return [sx,0,0,0, 0,0,-0.0005,0, 0,-sy,0,0, -flat.cx*sx, flat.cz*sy, 0, 1];
+}
+function clampFlat(){ const [ni,nj] = current.meta.shape; flat.cx = clamp(flat.cx,0,nj); flat.cz = clamp(flat.cz,0,ni); }
+function toScreen(v, x,y,z){                           // world point to stage pixels; null when behind the camera
+  const p = xform(v.mvp, x,y,z);
+  if(p[3]<=0) return null;
+  return [v.rect.x+(p[0]+1)/2*v.rect.w, v.rect.y+(1-p[1])/2*v.rect.h];
+}
+
+/* ================= drawing ================= */
+function drawPart(m, alpha){
+  if(!m || !m.count) return;
+  if(alpha<1){ gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+  gl.uniform1f(uAlpha,alpha); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0);
+  if(alpha<1){ gl.depthMask(true); gl.disable(gl.BLEND); }
 }
 function frame(){
   requestAnimationFrame(frame);
-  if(!dirty || !mesh) return;
+  if(!dirty || !scene || !current) return;
   dirty = false;
-  const dpr = Math.min(2, window.devicePixelRatio||1), w = Math.round(canvas.clientWidth*dpr), h = Math.round(canvas.clientHeight*dpr);
-  if(canvas.width!==w || canvas.height!==h){ canvas.width=w; canvas.height=h; }
-  gl.viewport(0,0,w,h);
+  const dpr = Math.min(2, window.devicePixelRatio||1), cw = canvas.clientWidth, chh = Math.max(1,canvas.clientHeight);
+  const w = Math.round(cw*dpr), h = Math.round(chh*dpr);
+  for(const c of [canvas, inkCanvas]) if(c.width!==w || c.height!==h){ c.width=w; c.height=h; }
+  gl.disable(gl.SCISSOR_TEST); gl.viewport(0,0,w,h);
   gl.clearColor(0.957,0.965,0.980,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-  computeMvp();
-  gl.useProgram(prog); gl.uniformMatrix4fv(uMvp,false,new Float32Array(mvp));
-  gl.disable(gl.BLEND); gl.depthMask(true); gl.uniform1f(uAlpha,1);
-  gl.bindVertexArray(mesh.solid.vao); gl.drawElements(gl.TRIANGLES,mesh.solid.count,gl.UNSIGNED_INT,0);
-  if(state.trees && mesh.trees.count){
-    const sim = state.layer!=="model";
-    if(sim){ gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.uniform1f(uAlpha,.22); }
-    gl.bindVertexArray(mesh.trees.vao); gl.drawElements(gl.TRIANGLES,mesh.trees.count,gl.UNSIGNED_INT,0);
-    gl.depthMask(true); gl.disable(gl.BLEND);
-  }
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.useProgram(prog);
+  const m = mode(), rects = stageRects();
+  views = rects.map((r,n) => {
+    const mvp = m==="plan" ? mvpFlat(r.w,r.h) : mvp3d(r.w,r.h), p = scene.parts[n];
+    gl.viewport(Math.round(r.x*dpr), Math.round((chh-r.y-r.h)*dpr), Math.round(r.w*dpr), Math.round(r.h*dpr));
+    gl.uniformMatrix4fv(uMvp,false,new Float32Array(mvp));
+    drawPart(p.ground,1);
+    if(m==="dual"){ if(state.solids){ drawPart(p.bld,1); drawPart(p.trees,1); drawPart(p.added,.6); } }
+    else if(m==="3d"){ drawPart(p.bld,1); if(state.trees) drawPart(p.trees, state.view==="form" ? 1 : .22); }
+    return {mvp, rect:r};
+  });
   gl.bindVertexArray(null);
-  $("#needle").style.transform = "rotate("+(cam.az*180/Math.PI)+"deg)";
+  $("#needle").style.transform = "rotate("+(m==="plan" ? 0 : cam.az*180/Math.PI)+"deg)";
+  drawInk(dpr, cw, chh);
+}
+function outline(pts, colour){
+  if(pts.some(p=>!p)) return;
+  ink.beginPath(); pts.forEach((p,n)=> n ? ink.lineTo(p[0],p[1]) : ink.moveTo(p[0],p[1])); ink.closePath();
+  ink.strokeStyle="#fff"; ink.lineWidth=3.5; ink.stroke(); ink.strokeStyle=colour||"#0B1B33"; ink.lineWidth=1.5; ink.stroke();
+}
+function faceCorners(h){                               // world corners of the picked face
+  const ni = current.meta.shape[0], j = h.j, k = h.k, z = ni-1-h.i;
+  if(h.flat) return [[j,0,z],[j+1,0,z],[j+1,0,z+1],[j,0,z+1]];
+  switch(h.side){
+    case 1: return [[j,k,z],[j+1,k,z],[j+1,k+1,z],[j,k+1,z]];
+    case 3: return [[j,k,z+1],[j+1,k,z+1],[j+1,k+1,z+1],[j,k+1,z+1]];
+    case 2: return [[j+1,k,z],[j+1,k,z+1],[j+1,k+1,z+1],[j+1,k+1,z]];
+    case 4: return [[j,k,z],[j,k,z+1],[j,k+1,z+1],[j,k+1,z]];
+    default: return [[j,k+1,z],[j+1,k+1,z],[j+1,k+1,z+1],[j,k+1,z+1]];
+  }
+}
+function niceLength(m){ const p = Math.pow(10, Math.floor(Math.log10(m))), f = m/p; return p*(f>=5?5:f>=2?2:1); }
+function drawInk(dpr, w, h){
+  ink.setTransform(dpr,0,0,dpr,0,0); ink.clearRect(0,0,w,h);
+  const m = mode(), c = current, [ni,nj] = c.meta.shape, ms = c.meta.meshsize;
+  const target = hover || selected;
+  if(target && m!=="dual") outline(faceCorners(target).map(p => toScreen(views[0], p[0],p[1],p[2])));
+  if(m==="plan"){
+    const v = views[0], s = flatScale(v.rect.w, v.rect.h);
+    if(state.view==="plant" && state.plantMode!=="before" && sun){
+      for(const [i,j] of sun.planting.sites){ const p = toScreen(v, j+.5, 0, ni-1-i+.5), r = clamp(s*1.6, 5, 16);
+        ink.beginPath(); ink.arc(p[0],p[1],r,0,2*Math.PI); ink.strokeStyle="#fff"; ink.lineWidth=4; ink.stroke(); ink.strokeStyle="#0A2A5E"; ink.lineWidth=1.8; ink.stroke(); }
+    }
+    const metres = niceLength(Math.min(90, w*.2)/s*ms), len = metres/ms*s;
+    ink.font = "600 11px system-ui, sans-serif"; ink.fillStyle = "rgba(255,255,255,.92)"; ink.fillRect(8,h-34,len+16,26);
+    ink.fillStyle = "#0B1B33"; ink.textAlign = "left"; ink.fillText(num(metres)+" m", 14, h-19);
+    ink.beginPath(); ink.moveTo(14,h-16); ink.lineTo(14,h-13); ink.lineTo(14+len,h-13); ink.lineTo(14+len,h-16); ink.strokeStyle="#0B1B33"; ink.lineWidth=1.5; ink.stroke();
+  }
+  if(m==="dual" && sun && sun.bus){
+    views.forEach((v,n) => {
+      ink.save(); ink.beginPath(); ink.rect(v.rect.x, v.rect.y, v.rect.w, v.rect.h); ink.clip();
+      const plan = sun.bus.plans[n];
+      ink.setLineDash([5,4]); ink.strokeStyle = "#3D4B63"; ink.lineWidth = 1.5;
+      for(const s of sun.bus.stops){
+        const y = c.gk[s.i*nj+s.j]+.05; ink.beginPath(); let started = false;
+        for(let a=0;a<=48;a++){ const ang = a/48*2*Math.PI, p = toScreen(v, s.x/ms+Math.cos(ang)*sun.bus.radius_m/ms, y, ni-s.y/ms+Math.sin(ang)*sun.bus.radius_m/ms);
+          if(!p){ started = false; continue; } if(started) ink.lineTo(p[0],p[1]); else { ink.moveTo(p[0],p[1]); started = true; } }
+        ink.stroke();
+      }
+      ink.setLineDash([]);
+      for(const [i,j] of plan.sites){ const p = toScreen(v, j+.5, c.gk[i*nj+j]+(state.solids ? Math.round(10/ms) : 0), ni-1-i+.5); if(!p) continue;
+        ink.beginPath(); ink.arc(p[0],p[1],3.6,0,2*Math.PI); ink.fillStyle="#B04A00"; ink.fill(); ink.strokeStyle="#fff"; ink.lineWidth=1.2; ink.stroke(); }
+      ink.font = "700 11px system-ui, sans-serif"; ink.textAlign = "center"; ink.textBaseline = "middle";
+      sun.bus.stops.forEach((s,k) => { const p = toScreen(v, s.x/ms, c.gk[s.i*nj+s.j], ni-s.y/ms); if(!p) return;
+        const by = p[1]-20; ink.beginPath(); ink.moveTo(p[0],p[1]); ink.lineTo(p[0],by); ink.strokeStyle="#0A2A5E"; ink.lineWidth=1.5; ink.stroke();
+        ink.beginPath(); ink.arc(p[0],by,8,0,2*Math.PI); ink.fillStyle="#0A2A5E"; ink.fill(); ink.strokeStyle="#fff"; ink.lineWidth=1.2; ink.stroke();
+        ink.fillStyle="#fff"; ink.fillText(String(k+1), p[0], by+.5); });
+      ink.textBaseline = "alphabetic";
+      ink.restore();
+    });
+    const r = views[1].rect; ink.fillStyle = "#D9DFE8";
+    if(r.x>0) ink.fillRect(r.x-2,0,2,h); else ink.fillRect(0,r.y-2,w,2);
+  }
 }
 
-/* ---------- picking: walk the ray through the voxel grid ---------- */
+/* ================= picking ================= */
 function pick(px,py){
-  if(!current || !mvp) return null;
-  const [ni,nj,nk] = current.meta.shape, V = current.vox, inv = invert(mvp);
+  if(!current || !views.length || mode()==="dual") return null;
+  const [ni,nj,nk] = current.meta.shape, V = current.vox;
+  if(mode()==="plan"){
+    const r = views[0].rect, s = flatScale(r.w,r.h), x = flat.cx+(px-r.w/2)/s, z = flat.cz+(py-r.h/2)/s;
+    const j = Math.floor(x), i = ni-1-Math.floor(z);
+    return (j<0||j>=nj||i<0||i>=ni) ? null : {i,j,k:0,v:0,side:0,flat:true};
+  }
+  const inv = invert(views[0].mvp);
   const x = px/canvas.clientWidth*2-1, y = 1-py/canvas.clientHeight*2;
   const a = xform(inv,x,y,-1), b = xform(inv,x,y,1);
   let d = [b[0]-a[0], b[1]-a[1], b[2]-a[2]]; const l = Math.hypot(d[0],d[1],d[2]); d = d.map(v=>v/l);
-  const lo=[0,0,0], hi=[nj,nk,ni]; let t0=0, t1=1e9;
+  const lo=[0,0,0], hi=[nj,nk,ni]; let t0=0, t1=1e9, axis=1;
   for(let k=0;k<3;k++){
     if(Math.abs(d[k])<1e-9){ if(a[k]<lo[k]||a[k]>hi[k]) return null; continue; }
     let u=(lo[k]-a[k])/d[k], w=(hi[k]-a[k])/d[k]; if(u>w){ const s=u; u=w; w=s; }
-    t0=Math.max(t0,u); t1=Math.min(t1,w); if(t0>t1) return null;
+    if(u>t0){ t0=u; axis=k; } t1=Math.min(t1,w); if(t0>t1) return null;
   }
   const p = [a[0]+d[0]*(t0+1e-4), a[1]+d[1]*(t0+1e-4), a[2]+d[2]*(t0+1e-4)];
   const cell = p.map((v,k)=>Math.min(hi[k]-1,Math.max(0,Math.floor(v))));
@@ -454,176 +862,426 @@ function pick(px,py){
     const j=cell[0], k=cell[1], i=ni-1-cell[2];
     if(j<0||j>=nj||k<0||k>=nk||i<0||i>=ni) return null;
     const v = V[(i*nj+j)*nk+k];
-    if(v!==0 && (v!==-2 || state.trees)) return {i,j,k,v};
+    if(v!==0 && (v!==-2 || state.trees)){
+      // the face the ray came in through: axis 0 is east-west, 1 is up, 2 is north-south (z grows southward)
+      const side = axis===1 ? 0 : axis===0 ? (step[0]>0 ? 4 : 2) : (step[2]>0 ? 1 : 3);
+      return {i,j,k,v,side};
+    }
     const m = tMax[0]<tMax[1] ? (tMax[0]<tMax[2]?0:2) : (tMax[1]<tMax[2]?1:2);
-    cell[m]+=step[m]; tMax[m]+=tDelta[m];
+    cell[m]+=step[m]; tMax[m]+=tDelta[m]; axis = m;
   }
   return null;
 }
-const tip = $("#tip");
-function showTip(px,py){
-  const h = pick(px,py);
-  if(!h){ tip.style.display="none"; return; }
-  const c = current, nj = c.meta.shape[1], o = h.i*nj+h.j, lines = [];
-  let head = h.v===-3 ? t("tip_b") : h.v===-2 ? t("tip_t") : h.v===-1 ? t("tip_g") : (t("lc")[h.v]||"");
-  if(h.v===-3 && c.bh[o]) lines.push(t("tip_h")+": "+num(c.bh[o]/10,0)+" m");
-  if(h.v===-2 && c.ch[o]) lines.push(t("tip_c")+": "+num(c.ch[o]/10,0)+" m");
-  lines.push(t("tip_e")+": "+num(c.meta.dem_min+c.dem[o]/10,0)+" m");
-  if(state.layer!=="model"){ const L = c.layers[state.layer], q = L.data[o];
-    if(q!==255) lines.push(t("l_"+state.layer)+": "+(state.layer==="solar" ? num(q/254*L.max,0)+" "+t("u_solar") : num(q/254*L.max,2))); }
-  tip.innerHTML = "<b></b>"+lines.map(()=>"<div></div>").join("");
-  tip.firstChild.textContent = head;
-  lines.forEach((s,n)=>{ tip.children[n+1].textContent = s; });
-  tip.style.display="block";
-  const W = canvas.clientWidth, Hh = canvas.clientHeight;
-  tip.style.left = Math.min(W-tip.offsetWidth-8, px+14)+"px";
-  tip.style.top = Math.min(Hh-tip.offsetHeight-8, py+14)+"px";
+function readout(){
+  const box = $("#readout"), h = hover || selected, m = mode();
+  if(!current){ box.textContent = ""; return; }
+  if(!h || m==="dual"){ box.textContent = t(m==="plan" ? "helpplan" : m==="dual" ? "helpdual" : "help3d"); return; }
+  const c = current, [ni,nj] = c.meta.shape, cell = h.i*nj+h.j, view = state.view;
+  const parts = [t("cell")+" "+(h.j+1)+", "+(ni-h.i)];
+  const w = v => v===null ? t("novalue") : num(v)+" W/m²";
+  const sideName = s => t("s_"+SIDES[s]);
+  if(m==="plan"){
+    if(c.bh[cell]>0) parts.push(t("r_bh")+" "+num(c.bh[cell]/10)+" m");
+    else if(view==="plant"){
+      const a = groundValue(cell,false), b = groundValue(cell,true);
+      parts.push(t("m_before")+" "+w(a), t("m_after")+" "+w(b));
+      if(a!==null && b!==null) parts.push("Δ "+(b>a?"+":b<a?"−":"")+num(Math.abs(b-a))+" W/m²");
+    } else parts.push(t("lg_flux")+" "+w(groundValue(cell,false)));
+  } else if(h.v===-3){
+    parts.push(t("r_bh")+" "+num(c.bh[cell]/10)+" m", sideName(h.side));
+    if(view==="surf"){ const v = surfValue(cell,h.side);
+      parts.push(state.surfMode==="jan" ? t("m_jan") : dateText(state.date)+" "+hourText(state.hour));
+      parts.push(v===null ? t("novalue") : state.surfMode==="jan" ? num(v,1)+" kWh/m²" : num(v)+" W/m²"); }
+  } else if(h.v===-2) parts.push(t("r_tree")+" "+num(c.ch[cell]/10)+" m");
+  else {
+    parts.push(h.v===-1 ? t("r_under") : (t("lc")[h.v]||""));
+    if(view==="surf") parts.push(t("r_ground"), t("novalue"));
+    if(view==="svi" || view==="gvi" || view==="solar"){ const L = c.layers[view], q = L.data[cell];
+      parts.push(t("v_"+view)+" "+(q===255 ? t("novalue") : view==="solar" ? num(q/254*L.max)+" "+t("u_solar") : num(q/254*L.max,2))); }
+  }
+  if(m==="3d" && view!=="surf") parts.push(t("r_elev")+" "+num(c.meta.dem_min+c.dem[cell]/10)+" m");
+  box.textContent = parts.join(" · ");
 }
 
-/* ---------- interaction ---------- */
+/* ================= interaction on the model ================= */
 const ptrs = new Map(); let moved = 0, pinch = 0;
-function pan(dx,dy){
+function pan3d(dx,dy){
   const s = cam.dist/Math.max(1,canvas.clientHeight)*1.3;
   const rx=Math.cos(cam.az), rz=-Math.sin(cam.az), fx=-Math.sin(cam.az), fz=-Math.cos(cam.az);
   cam.tx += (-rx*dx + fx*dy)*s; cam.tz += (-rz*dx + fz*dy)*s;
 }
-function zoom(f){ cam.dist = Math.min(cam.fit*4, Math.max(18, cam.dist*f)); dirty = true; }
-canvas.addEventListener("pointerdown",e=>{ canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,shift:e.shiftKey||e.button===2}); moved=0; pinch=0; tip.style.display="none"; });
+function zoom(f, px, py){                              // f < 1 moves closer
+  if(mode()==="plan"){
+    const r = stageRects()[0], s0 = flatScale(r.w,r.h), z = clamp(flat.zoom/f, 1, 16);
+    if(px===undefined){ px = r.w/2; py = r.h/2; }
+    const wx = flat.cx+(px-r.w/2)/s0, wz = flat.cz+(py-r.h/2)/s0;
+    flat.zoom = z; const s1 = flatScale(r.w,r.h);
+    flat.cx = wx-(px-r.w/2)/s1; flat.cz = wz-(py-r.h/2)/s1; clampFlat();
+  } else cam.dist = clamp(cam.dist*f, 18, cam.fit*4);
+  hover = null; dirty = true;
+}
+function orbit(da, de){ cam.az += da; cam.el = clamp(cam.el+de, 0.06, 1.5607); dirty = true; }
+const local = e => { const r = canvas.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+canvas.addEventListener("pointerdown",e=>{ if(e.button>2) return; try{ canvas.setPointerCapture(e.pointerId); }catch(err){} canvas.focus({preventScroll:true});
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,shift:e.shiftKey||e.button===2}); moved=0; pinch=0; hover=null; });
 canvas.addEventListener("pointermove",e=>{
-  const r = canvas.getBoundingClientRect();
   const p = ptrs.get(e.pointerId);
-  if(!p){ if(e.pointerType==="mouse") showTip(e.clientX-r.left,e.clientY-r.top); return; }
+  if(!p){ if(e.pointerType==="mouse"){ const [x,y] = local(e); hover = pick(x,y); readout(); dirty = true; } return; }
   const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+  const plan = mode()==="plan";
   if(ptrs.size===2){
     const [a,b] = [...ptrs.values()], d = Math.hypot(a.x-b.x,a.y-b.y);
-    if(pinch) zoom(pinch/d); pinch = d; pan(dx/2,dy/2);
-  } else if(p.shift) pan(dx,dy);
-  else { cam.az -= dx*0.006; cam.el = Math.min(1.5607, Math.max(0.06, cam.el+dy*0.005)); }
+    if(pinch) zoom(pinch/d); pinch = d;
+    if(plan){ const s = flatScale(canvas.clientWidth,canvas.clientHeight); flat.cx -= dx/2/s; flat.cz -= dy/2/s; clampFlat(); } else pan3d(dx/2,dy/2);
+  } else if(plan){ const s = flatScale(canvas.clientWidth,canvas.clientHeight); flat.cx -= dx/s; flat.cz -= dy/s; clampFlat(); }
+  else if(p.shift) pan3d(dx,dy);
+  else orbit(-dx*0.006, dy*0.005);
   dirty = true;
 });
 const up = e => { const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId); pinch=0;
-  if(p && moved<6 && e.type==="pointerup"){ const r=canvas.getBoundingClientRect(); showTip(e.clientX-r.left,e.clientY-r.top); } };
+  if(p && moved<6 && e.type==="pointerup"){ const [x,y] = local(e); selected = pick(x,y); hover = null; readout(); dirty = true; } };
 canvas.addEventListener("pointerup",up); canvas.addEventListener("pointercancel",up);
-canvas.addEventListener("pointerleave",()=>{ if(!ptrs.size) tip.style.display="none"; });
+canvas.addEventListener("pointerleave",()=>{ if(!ptrs.size && hover){ hover = null; readout(); dirty = true; } });
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
-canvas.addEventListener("wheel",e=>{ e.preventDefault(); zoom(Math.exp(e.deltaY*0.0012)); },{passive:false});
+canvas.addEventListener("wheel",e=>{ e.preventDefault(); const [x,y] = local(e);
+  zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?16:1),-220,220)*0.0022), x, y); readout(); },{passive:false});
 canvas.addEventListener("keydown",e=>{
-  const k = e.key; let used = true;
-  if(k==="ArrowLeft") cam.az -= .08; else if(k==="ArrowRight") cam.az += .08;
-  else if(k==="ArrowUp") cam.el = Math.min(1.5607, cam.el+.06); else if(k==="ArrowDown") cam.el = Math.max(.06, cam.el-.06);
-  else if(k==="+"||k==="=") zoom(.88); else if(k==="-"||k==="_") zoom(1.14);
-  else if(k==="Home"||k==="0") homeView(false); else used = false;
-  if(used){ e.preventDefault(); dirty = true; }
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  const k = e.key, plan = mode()==="plan"; let used = true;
+  const L = k==="ArrowLeft", R = k==="ArrowRight", U = k==="ArrowUp", D = k==="ArrowDown";
+  if(L||R||U||D){
+    if(plan){ const [ni,nj] = current.meta.shape, st = Math.max(ni,nj)*.08/flat.zoom; flat.cx += (R-L)*st; flat.cz += (D-U)*st; clampFlat(); }
+    else orbit((R-L)*.13, (U-D)*.08);
+  }
+  else if(k==="+"||k==="=") zoom(.8); else if(k==="-"||k==="_") zoom(1.25);
+  else if(k==="Home"||k==="0"){ homeView(false); selected = null; }
+  else if((k==="Enter"||k===" ") && mode()!=="dual"){ selected = pick(canvas.clientWidth/2, canvas.clientHeight/2); }
+  else used = false;
+  if(used){ e.preventDefault(); e.stopPropagation(); hover = null; readout(); dirty = true; }
 });
-$("#zin").onclick = () => zoom(.82);
-$("#zout").onclick = () => zoom(1.22);
+$("#zin").onclick = () => zoom(.72);
+$("#zout").onclick = () => zoom(1.38);
+$("#rl").onclick = () => orbit(-Math.PI/8, 0);
+$("#rr").onclick = () => orbit(Math.PI/8, 0);
 $("#top").onclick = () => homeView(true);
-$("#reset").onclick = () => homeView(false);
-window.addEventListener("resize",()=>{ if(current){ cam.fit = fitDistance(); } dirty = true; });
+$("#reset").onclick = () => { homeView(false); selected = hover = null; readout(); };
+new ResizeObserver(()=>{ if(current){ cam.fit = fitDistance(); } dirty = true; }).observe($("#stage"));
 
-/* ---------- interface ---------- */
-function setHash(){ history.replaceState(null,"","#city="+state.city+"&layer="+state.layer+"&lang="+state.lang); }
+/* ================= location map ================= */
+const Loc = (() => {
+  const svg = $("#loc"), world = $("#loc-world"), labels = $("#loc-labels"), NS = "http://www.w3.org/2000/svg";
+  const measure = document.createElement("canvas").getContext("2d");
+  const FONT = {district:"600 10px sans-serif", place:"500 10px sans-serif", street:"400 9.5px sans-serif", site:"700 11px sans-serif"};
+  const cams = {}, ptrs = new Map();
+  let map = null, city = null, cam = null, w = 0, h = 0, raf = 0;
+  const home = () => ({x:0, y:0, span:Math.min(3200, 2*map.half)});
+  function fix(){
+    const max = Math.min(2*map.half, 2*map.half*w/h);
+    cam.span = clamp(cam.span, 320, max);
+    const hw = cam.span/2, hh = hw*h/w;
+    cam.x = clamp(cam.x, -map.half+hw, map.half-hw); cam.y = clamp(cam.y, -map.half+hh, map.half-hh);
+  }
+  function schedule(){ if(!raf) raf = requestAnimationFrame(()=>{ raf = 0; draw(); }); }
+  function moveTo(from, to, factor){                  // keep the map point under "from" at "to" while zooming by factor
+    const span = cam.span, next = clamp(span/factor, 320, Math.min(2*map.half, 2*map.half*w/h));
+    cam.x += ((from.x-w/2)*span-(to.x-w/2)*next)/w; cam.y += ((from.y-h/2)*span-(to.y-h/2)*next)/w;
+    cam.span = next; fix(); schedule();
+  }
+  const zoomBy = (f, at) => { at = at || {x:w/2, y:h/2}; moveTo(at, at, f); };
+  const at = e => { const r = svg.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; };
+  function gesture(){ const [a,b] = [...ptrs.values()]; return b ? {x:(a.x+b.x)/2, y:(a.y+b.y)/2, d:Math.hypot(a.x-b.x,a.y-b.y)} : {x:a.x, y:a.y, d:0}; }
+  function resize(){ w = svg.clientWidth; h = svg.clientHeight; if(!map || !w || !h) return; svg.setAttribute("viewBox","0 0 "+w+" "+h); fix(); draw(); }
+  function draw(){
+    if(!map || !w || !h) return;
+    const s = w/cam.span, tx = w/2-cam.x*s, ty = h/2-cam.y*s;
+    world.setAttribute("transform","matrix("+s+" 0 0 "+s+" "+tx+" "+ty+")");
+    $("#loc-minor").style.display = cam.span<=2700 ? "" : "none";
+    $("#loc-in").disabled = cam.span<=320.5; $("#loc-out").disabled = cam.span>=Math.min(2*map.half, 2*map.half*w/h)-.5;
+    const metres = niceLength(Math.min(80, w*.24)/s), len = metres*s;
+    $("#loc-north").setAttribute("transform","translate("+(w-14)+" 8)");
+    $("#loc-scale").setAttribute("transform","translate(9 "+(h-9)+")");
+    $("#loc-bar").setAttribute("d","M0 -3v3H"+len+"v-3");
+    $("#loc-dist").textContent = metres>=1000 ? num(metres/1000, metres%1000 ? 1 : 0)+" km" : num(metres)+" m";
+    const used = [{l:w-28,t:0,r:w,b:32},{l:0,t:h-30,r:Math.max(len+18,56),b:h}], frag = document.createDocumentFragment(), seen = new Set();
+    const put = (L, kind, text, above) => {
+      if(!text || seen.has(text)) return false;
+      const px = L.x*s+tx, py = L.y*s+ty-(above||0);
+      if(px<4 || px>w-4 || py<6 || py>h-4) return false;
+      measure.font = FONT[kind]; const tw = measure.measureText(kind==="district" ? text.toUpperCase() : text).width*(kind==="district" ? 1.06 : 1)+4, th = 13;
+      const box = {l:px-tw/2, r:px+tw/2, t:py-th/2, b:py+th/2};
+      if(box.l<2 || box.r>w-2 || used.some(u => u.l<box.r && u.r>box.l && u.t<box.b && u.b>box.t)) return false;
+      used.push(box); seen.add(text);
+      const el = document.createElementNS(NS,"text"); el.setAttribute("class",kind); el.setAttribute("x",px); el.setAttribute("y",py);
+      el.setAttribute("text-anchor","middle"); el.setAttribute("dominant-baseline","central"); el.textContent = text; frag.append(el);
+      return true;
+    };
+    put({x:0, y:-map.study_half}, "site", city.area[state.lang], 9);
+    const near = map.labels.slice().sort((a,b) => Math.hypot(a.x-cam.x,a.y-cam.y)-Math.hypot(b.x-cam.x,b.y-cam.y));
+    const budget = Math.max(5, Math.round(w*h/7000));
+    const add = (kind, count) => { let n = 0; for(const L of near){ if(n>=count) break; if(L.k===kind && put(L, kind, L.t)) n++; } };
+    add("district", cam.span>1800 ? Math.ceil(budget*.6) : 3);
+    add("place", Math.ceil(budget*.3));
+    if(cam.span<=2400) add("street", budget);
+    labels.replaceChildren(frag);
+  }
+  $("#loc-in").onclick = () => zoomBy(1.6); $("#loc-out").onclick = () => zoomBy(1/1.6);
+  $("#loc-home").onclick = () => { Object.assign(cam, home()); fix(); schedule(); };
+  svg.addEventListener("wheel", e => { e.preventDefault(); zoomBy(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-250,250)*.0045), at(e)); }, {passive:false});
+  svg.addEventListener("dblclick", e => { e.preventDefault(); zoomBy(e.shiftKey ? 1/1.6 : 1.6, at(e)); });
+  svg.addEventListener("pointerdown", e => { if(e.button!==0 || ptrs.size>=2) return; svg.focus({preventScroll:true}); try{ svg.setPointerCapture(e.pointerId); }catch(err){} ptrs.set(e.pointerId, at(e)); svg.classList.add("drag"); });
+  svg.addEventListener("pointermove", e => { if(!ptrs.has(e.pointerId)) return; const a = gesture(); ptrs.set(e.pointerId, at(e)); const b = gesture(); moveTo(a, b, a.d>1 && b.d>1 ? b.d/a.d : 1); });
+  for(const type of ["pointerup","pointercancel","lostpointercapture"]) svg.addEventListener(type, e => { ptrs.delete(e.pointerId); svg.classList.toggle("drag", ptrs.size>0); });
+  svg.addEventListener("keydown", e => {
+    if(e.altKey||e.ctrlKey||e.metaKey || !cam) return;
+    const mv = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[e.key];
+    if(mv){ cam.x += mv[0]*cam.span*.18; cam.y += mv[1]*cam.span*h/w*.18; fix(); schedule(); }
+    else if(e.key==="+"||e.key==="=") zoomBy(1.6); else if(e.key==="-") zoomBy(1/1.6);
+    else if(e.key==="Home"){ Object.assign(cam, home()); fix(); schedule(); } else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  new ResizeObserver(resize).observe(svg);
+  return {render(c){
+    const fresh = city!==c.meta; city = c.meta; map = c.locator;
+    if(!map){ svg.parentNode.hidden = true; return; }
+    svg.parentNode.hidden = false;
+    if(fresh){
+      ptrs.clear(); svg.classList.remove("drag");
+      cam = cams[city.id] || (cams[city.id] = home());
+      for(const k of ["park","water","waterway","minor","major"]) $("#loc-"+k).setAttribute("d", map.paths[k]||"");
+      $("#loc-casing").setAttribute("d", map.paths.major||"");
+      const r = $("#loc-site"), sh = map.study_half; r.setAttribute("x",-sh); r.setAttribute("y",-sh); r.setAttribute("width",2*sh); r.setAttribute("height",2*sh);
+    }
+    const L = state.lang, place = city.name[L]+" · "+city.area[L];
+    $("#loc-place").textContent = place;
+    $("#loc-title").textContent = t("loc_title")+" · "+place;
+    $("#loc-desc").textContent = fill(t("loc_desc"),{a:city.area[L]});
+    $("#loc-credit").textContent = fill(t("loc_credit"),{d:map.osm_date ? new Intl.DateTimeFormat(LOCALE[L],{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(map.osm_date+"T00:00:00Z")) : ""});
+    resize();
+  }};
+})();
+
+/* ================= interface ================= */
+function setHash(){ history.replaceState(null,"","#city="+state.city+"&view="+state.view+"&lang="+state.lang); }
 function readHash(){
   const p = new URLSearchParams(location.hash.slice(1));
   const lang = p.get("lang") || (navigator.language||"pt").slice(0,2);
   if(T[lang]) state.lang = lang;
-  if(LAYERS.includes(p.get("layer"))) state.layer = p.get("layer");
   const id = p.get("city"); state.city = CITIES.some(c=>c.id===id) ? id : (CITIES[0] && CITIES[0].id);
+  let v = p.get("view") || p.get("layer"); if(v==="model") v = "form";
+  const meta = CITIES.find(c=>c.id===state.city);
+  state.view = meta && viewsOf(meta).includes(v) ? v : (meta && viewsOf(meta).includes(state.view) ? state.view : "form");
 }
 function el(tag,attrs,text){ const e=document.createElement(tag); for(const k in attrs||{}) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; return e; }
 function renderStatic(){
-  document.documentElement.lang = LOCALE[state.lang];
+  const L = state.lang;
+  document.documentElement.lang = LOCALE[L];
   document.querySelectorAll("[data-t]").forEach(n=>{ n.textContent = t(n.dataset.t); });
   document.querySelectorAll("[data-ta]").forEach(n=>{ n.setAttribute("aria-label",t(n.dataset.ta)); n.title = t(n.dataset.ta); });
-  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===state.lang));
+  $("#lang").setAttribute("aria-label", t("language"));
+  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===L));
   const cs = $("#cities"); cs.textContent = "";
-  CITIES.forEach(c=>{ const b = el("button",{type:"button",class:"city","aria-pressed":c.id===state.city});
-    b.append(el("b",null,c.name[state.lang]), el("span",null,c.area[state.lang]+" · "+c.country[state.lang]));
-    b.onclick = () => selectCity(c.id); cs.append(b); });
-  const ls = $("#layers"); ls.textContent = "";
-  LAYERS.forEach(l=>{ const b = el("button",{type:"button",class:"layer","aria-pressed":l===state.layer},t("l_"+l));
-    b.onclick = () => selectLayer(l); ls.append(b); });
+  CITIES.forEach(c=>{ const b = el("button",{type:"button",class:"choice","aria-pressed":c.id===state.city}, c.name[L]);
+    b.append(el("small",null,c.area[L]+" · "+c.country[L]));
+    b.onclick = () => { if(state.city!==c.id) selectCity(c.id); }; cs.append(b); });
+  const meta = CITIES.find(c=>c.id===state.city), list = meta ? viewsOf(meta) : [];
+  const st = $("#steps"); st.textContent = ""; st.setAttribute("aria-label", t("steps"));
+  list.forEach(v=>{ const b = el("button",{type:"button",class:"choice","aria-pressed":v===state.view,"data-view":v}, t("v_"+v));
+    b.onclick = () => { if(state.view!==v) selectView(v); }; st.append(b); });
+  $("#count").textContent = t("count")+" "+(list.indexOf(state.view)+1)+" / "+list.length;
 }
-function renderCity(){
-  if(!current) return;
-  const m = current.meta, s = m.stats, L = state.lang;
-  $("#t_city").textContent = m.name[L]; $("#t_area").textContent = m.area[L]+" · "+m.country[L];
-  document.title = "VoxCity LAC · "+m.name[L];
-  canvas.setAttribute("aria-label", fill(t("canvas"),{c:m.name[L], a:m.area[L], l:t("l_"+state.layer)}));
-  $("#scale").textContent = fill(t("scale"),{m:m.meshsize, s:num(m.size_m)});
-  // legend
-  const lg = $("#legend"); lg.textContent = "";
-  if(state.layer==="model"){
-    const sw = el("div",{class:"swatches"});
-    const item = (c,label) => { const sp = el("span"); const i = el("i"); i.style.background = c; sp.append(i, document.createTextNode(label)); sw.append(sp); };
-    item("#F3EFE7", t("tip_b")); item("#3E8E4A", t("tip_t"));
-    [...(mesh ? mesh.present : [])].sort((a,b)=>a-b).filter(v=>v!==13).forEach(v=>item(LC_HEX[v], t("lc")[v]));
-    lg.append(sw);
-  } else {
-    const bar = el("div",{class:"bar"}); bar.style.background = "linear-gradient(90deg,"+RAMPS[state.layer].join(",")+")";
-    const ends = el("div",{class:"ends"});
-    if(state.layer==="solar") ends.append(el("span",null,"0"), el("span",null,num(current.layers.solar.max,0)+" "+t("u_solar")));
-    else ends.append(el("span",null,"0 ("+t("low")+")"), el("span",null,"1 ("+t("high")+")"));
-    const nv = el("div",{class:"swatches"}), sp = el("span"), sq = el("i"); sq.style.background = "#C8C8C8"; sp.append(sq, document.createTextNode(t("novalue"))); nv.append(sp); nv.style.gridTemplateColumns = "1fr"; nv.style.marginTop = "8px";
-    lg.append(bar, ends, nv, el("p",null,t("d_"+state.layer)));
+function segmented(label, options, value, onPick){
+  const box = $("#modes"); box.textContent = ""; box.setAttribute("aria-label", label);
+  options.forEach(([key,text]) => { const b = el("button",{type:"button",class:"vb","aria-pressed":key===value}, text); b.onclick = () => onPick(key); box.append(b); });
+}
+function renderControls(){
+  const v = state.view, m = mode(), L = state.lang;
+  $("#rl").hidden = $("#rr").hidden = $("#top").hidden = m==="plan";
+  $("#top").hidden = m!=="3d";
+  $("#treesWrap").hidden = m!=="3d";
+  $("#trees").checked = state.trees; $("#solids").checked = state.solids;
+  $("#solidsWrap").hidden = $("#zoneWrap").hidden = m!=="dual";
+  $("#tagA").hidden = $("#tagB").hidden = m!=="dual";
+  const box = $("#modes"); box.hidden = !(v==="surf" || v==="plant");
+  if(v==="surf") segmented(t("m_surf"), [["hourly",t("m_hourly")],["jan",t("m_jan")]], state.surfMode, k => { state.surfMode = k; refresh(); });
+  if(v==="plant") segmented(t("m_plant"), [["before",t("m_before")],["after",t("m_after")],["change",t("m_change")]], state.plantMode, k => { state.plantMode = k; refresh(); });
+  const timed = sun && (v==="ground" || v==="plant" || (v==="surf" && state.surfMode==="hourly") || v==="bus");
+  $("#time").hidden = !timed;
+  if(timed){
+    const bus = v==="bus", hours = bus ? sun.bus.hours : sun.hours, hr = bus ? state.busHour : state.hour;
+    $("#dateWrap").hidden = bus;
+    const ds = $("#date"); ds.textContent = ""; sun.dates.forEach(d => ds.append(el("option",{value:d}, dateText(d)))); ds.value = state.date;
+    const sl = $("#hour"); sl.min = hours[0]; sl.max = hours[hours.length-1]; sl.value = hr; sl.setAttribute("aria-valuetext", hourText(hr));
+    $("#h0").textContent = hourText(hours[0]); $("#h1").textContent = hourText(hours[hours.length-1]); $("#clock").value = hourText(hr);
   }
-  // stats
+  if(m==="dual" && sun && sun.bus){
+    const z = $("#zone"); z.textContent = ""; z.append(el("option",{value:0}, t("zone0")));
+    sun.bus.stops.forEach((s,k) => z.append(el("option",{value:k+1}, "①②"[k]+" "+s.name))); z.value = state.zone;
+    $("#tagA").textContent = t("p_a"); $("#tagB").textContent = t("p_b");
+    const r = stageRects()[1], tb = $("#tagB").style; tb.left = (r.x+10)+"px"; tb.top = (r.y+8)+"px";
+  }
+}
+function renderLegend(){
+  const lg = $("#legend"), v = state.view; lg.textContent = "";
+  const sw = (colour, label, cls) => { const s = el("span",{class:"sw"}), i = el("i", cls ? {class:cls} : null); if(colour) i.style.background = colour; s.append(i, document.createTextNode(label)); lg.append(s); };
+  const grade = (name, label, lo, hi) => { const g = el("span",{class:"grade"}), bar = el("i"); bar.style.background = "linear-gradient(90deg,"+RAMPS[name].join(",")+")";
+    g.append(el("span",null,label), el("b",null,lo), bar, el("b",null,hi)); lg.append(g); };
+  if(v==="form"){ sw(HEX.bld, t("lg_bld")); sw(HEX.tree, t("lg_tree")); [...(scene ? scene.present : [])].sort((a,b)=>a-b).filter(x=>x!==13).forEach(x=>sw(LC_HEX[x], t("lc")[x])); }
+  else if(v==="surf" && sun){ if(state.surfMode==="jan") grade("heat", t("lg_jan"), "0", num(janMax())+" kWh/m²"); else grade("heat", t("lg_surfflux"), "0", num(sun.surface.max)+" W/m²"); sw(HEX.none, t("novalue")); }
+  else if((v==="ground" || v==="plant") && sun){
+    if(v==="plant" && state.plantMode==="change") grade("delta", t("lg_delta")+" · "+t("lg_local"), "−"+num(sun.planting.maxRed), "0 W/m²");
+    else grade("heat", t("lg_flux"), "0", num(sun.ground.max)+" W/m²");
+    sw(HEX.plan, t("lg_bld")); sw(HEX.none, t("novalue")); if(v==="plant" && state.plantMode!=="before") sw("", t("lg_new"), "ring");
+  }
+  else if(v==="bus"){ sw(HEX.gain, t("lg_gain")); sw(HEX.prop, t("lg_prop")); sw(HEX.tree, t("lg_canopy")); sw("", t("lg_ring"), "dash"); sw(HEX.bld, t("lg_bld")); }
+  else if(v==="svi" || v==="gvi" || v==="solar"){
+    if(v==="solar") grade("solar", t("v_solar"), "0", num(current.layers.solar.max)+" "+t("u_solar")); else grade(v, t("v_"+v), "0 ("+t("low")+")", "1 ("+t("high")+")");
+    sw(HEX.none, t("lg_none"));
+  }
+}
+function renderText(){
+  if(!current) return;
+  const m = current.meta, s = m.stats, L = state.lang, v = state.view;
+  const epw = m.epw || {}, station = (epw.station_name || epw.name || epw.file || "EPW").replace(/\./g," ");
+  document.title = "VoxCity LAC · "+m.name[L];
+  $("#kind").textContent = t("k_"+v);
+  const n = sun ? sun.planting.sites.length : (m.sun ? m.sun.trees : 6);
+  $("#question").textContent = fill(t("q_"+v),{n});
+  let d = "";
+  if(v==="form") d = fill(t("d_form"),{a:m.area[L], h:num(s.max_building_height_m)});
+  else if(!sun && NEEDS_SUN[v]) d = "";
+  else if(v==="surf") d = fill(t("d_surf"),{h0:hourText(sun.hours[0]), h1:hourText(sun.hours[sun.hours.length-1]), d0:dateText(sun.dates[0]), d1:dateText(sun.dates[1]), e:num(sun.surface.maxJan,1)});
+  else if(v==="ground" || v==="plant"){
+    const wth = sun.weather[state.date][hourIndex()], o = {d:dateText(state.date), t:hourText(state.hour), s:station, dni:num(wth[0]), dhi:num(wth[1]), el:num(wth[2]), n, c:num(sun.planting.frames[state.date][hourIndex()].n)};
+    d = v==="plant" ? fill(t("d_plant"),o) : wth[2]<=0 && wth[0]+wth[1]===0 ? fill(t("d_night"),o) : fill(t("d_ground"),o);
+  }
+  else if(v==="bus") d = fill(t("d_bus"),{d:dateText(sun.bus.date)});
+  else d = t("d_"+v);
+  $("#description").textContent = d;
+  const plans = $("#plans"); plans.hidden = !(v==="bus" && sun && sun.bus); plans.textContent = "";
+  if(!plans.hidden){
+    const hi = sun.bus.hours.indexOf(state.busHour);
+    sun.bus.plans.forEach((p,k) => { const f = p.frames[hi], box = el("div",{class:"plan"});
+      const big = el("div",{class:"big"}, num(f.areas[state.zone])+" m²"); big.append(el("span",null,t(state.zone ? "p_this" : "p_either")));
+      box.append(el("h3",null,t(k ? "p_b" : "p_a")), big,
+        el("div",{class:"more"}, state.zone ? fill(t("p_read"),{a:num(f.readings[state.zone-1][0]), b:num(f.readings[state.zone-1][1])}) : fill(t("p_total"),{v:num(f.total)})));
+      plans.append(box); });
+  }
+  $("#caption").textContent = [m.area[L], m.country[L], fill(t("scale3d"),{m:m.meshsize, s:num(m.size_m)})].join(" · ");
+  canvas.setAttribute("aria-label", fill(t("canvas"),{v:t("v_"+v), c:m.name[L], a:m.area[L]})+" "+d+" "+t("keys"));
+  // numbers
   const st = $("#stats"); st.textContent = "";
-  const row = (k,v) => st.append(el("dt",null,t(k)), el("dd",null,v));
-  row("s_bld", num(s.buildings));
-  row("s_maxh", num(s.max_building_height_m,0)+" m");
-  row("s_meanh", num(s.mean_building_height_m,0)+" m");
-  row("s_built", num(s.built_share*100,0)+"%");
-  row("s_tree", num(s.tree_canopy_share*100,0)+"%");
-  row("s_svi", num(s.mean_sky_view,2));
-  row("s_gvi", num(s.mean_green_view,2));
-  row("s_solar", num(s.mean_solar_kwh_m2_year,0)+" kWh/m²");
-  row("s_elev", num(s.elevation_min_m,0)+"–"+num(s.elevation_max_m,0)+" m");
-  // notes
-  const epw = m.epw || {}, station = epw.station_name || epw.name || epw.file || "EPW";
+  const row = (k,val) => st.append(el("dt",null,t(k)), el("dd",null,val));
+  row("s_bld", num(s.buildings)); row("s_maxh", num(s.max_building_height_m)+" m"); row("s_meanh", num(s.mean_building_height_m)+" m");
+  row("s_built", num(s.built_share*100)+"%"); row("s_tree", num(s.tree_canopy_share*100)+"%");
+  row("s_svi", num(s.mean_sky_view,2)); row("s_gvi", num(s.mean_green_view,2)); row("s_solar", num(s.mean_solar_kwh_m2_year)+" kWh/m²");
+  row("s_elev", num(s.elevation_min_m)+"–"+num(s.elevation_max_m)+" m");
+  // footer
+  $("#method").textContent = fill(t("method"),{m:m.meshsize, s:num(m.size_m)});
+  const sr = $("#sources"); sr.textContent = ""; let first = true;
+  const src = (role, name, href, extra) => { if(!first) sr.append(" · "); first = false; sr.append(role+": ", href ? el("a",{href,target:"_blank",rel:"noopener"},name) : name, extra||""); };
+  Object.keys(m.sources).forEach(k=>{ const name = m.sources[k]; if(name && name!=="None") src(SOURCE_ROLE[L][k], name, SOURCE_LINKS[name]); });
+  src(SOURCE_ROLE[L].epw, "climate.onebuilding.org", "https://climate.onebuilding.org/", " ("+station+")");
   const nt = $("#notes"); nt.textContent = "";
   [fill(t("n_sample"),{s:num(m.size_m)}),
    t("n_height") + (s.buildings_default_height ? " "+fill(t("n_default"),{d:num(s.buildings_default_height), n:num(s.buildings)}) : ""),
-   t("n_tree"),
-   fill(t("n_sim"),{h:num(m.view_point_height,1), e:station}),
-   fill(t("n_res"),{m:m.meshsize})].forEach(x=>nt.append(el("li",null,x)));
-  // sources
-  const sr = $("#sources"); sr.textContent = "";
-  Object.keys(m.sources).forEach(k=>{ const name = m.sources[k]; if(!name || name==="None") return;
-    const li = el("li",null,SOURCE_ROLE[L][k]+": ");
-    li.append(SOURCE_LINKS[name] ? el("a",{href:SOURCE_LINKS[name],target:"_blank",rel:"noopener"},name) : document.createTextNode(name)); sr.append(li); });
-  const li = el("li",null,SOURCE_ROLE[L].epw+": "); li.append(el("a",{href:"https://climate.onebuilding.org/",target:"_blank",rel:"noopener"},"climate.onebuilding.org"), document.createTextNode(" ("+station+")")); sr.append(li);
-  $("#foot").innerHTML = fill(t("foot"),{v:"", h5:"../models/"+m.id+".h5", id:m.id});
+   t("n_tree"), fill(t("n_hour"),{e:station}), t("n_plant"), fill(t("n_res"),{m:m.meshsize})].forEach(x=>nt.append(el("li",null,x)));
+  const as = $("#assume"); as.textContent = "";
+  const ms = m.sun || {}, dts = ms.dates || ["01-01","08-01"], hrs = ms.hours || [6,20];
+  [fill(t("a_dates"),{d0:dateText(dts[0]), d1:dateText(dts[1]), h0:hourText(hrs[0]), h1:hourText(hrs[1]), r:dateText(ms.ref_date || dts[0])}),
+   t("a_surf"), t("a_ground"), t("a_trees"), fill(t("a_sites"),{n}),
+   ms.bus_stops && ms.bus_stops.length===2 ? fill(t("a_bus"),{c:sun && sun.bus ? num(sun.bus.candidates) : "…"}) : t("a_nobus"),
+   t("a_credit")].forEach(x=>as.append(el("li",null,x)));
+  $("#foot").innerHTML = fill(t("foot"),{h5:"../models/"+m.id+".h5", id:m.id});
 }
+function busGain(n){ return new Set(sun.bus.plans[n].frames[sun.bus.hours.indexOf(state.busHour)].cells); }
 function rebuild(keepView){
   if(!current) return;
-  const q = buildQuads(current, state.layer);
-  freeMesh();
-  mesh = {solid:upload(q.solid), trees:upload(q.trees), present:q.present, ground:q.ground};
+  const v = state.view, m = mode();
+  if(NEEDS_SUN[v] && !sun) return;
+  const old = scene; let next;
+  if(m==="plan"){ const q = buildFlat(current, planColour); next = {parts:[{ground:upload(q)}], present:new Set(), level:0}; }
+  else if(m==="dual"){
+    const a = buildVoxels(current, voxelRules("bus", busGain(0))), b = buildVoxels(current, voxelRules("bus", busGain(1)));
+    const bld = upload(a.bld), trees = upload(a.trees);
+    next = {parts:[{ground:upload(a.ground), bld, trees, added:upload(buildCrowns(current, sun.bus.plans[0].crown))},
+                   {ground:upload(b.ground), bld, trees, added:upload(buildCrowns(current, sun.bus.plans[1].crown))}], present:a.present, level:a.level};
+  }
+  else { const a = buildVoxels(current, voxelRules(v)); next = {parts:[{ground:upload(a.ground), bld:upload(a.bld), trees:upload(a.trees)}], present:a.present, level:a.level}; }
+  scene = old; freeScene(); scene = next;
   if(!keepView) homeView(false);
   dirty = true;
 }
+function refresh(){                                    // after a control changed what the colours mean
+  const v = state.view, m = mode();
+  if(scene && sun){
+    if(v==="surf") repaint(scene.parts[0].bld, (cell,code) => code<5 ? surfColour(cell,code) : null);
+    else if(m==="plan") repaint(scene.parts[0].ground, cell => planColour(cell));
+    else if(m==="dual") scene.parts.forEach((p,n) => { const g = busGain(n), V = current.vox, nk = current.meta.shape[2];
+      repaint(p.ground, cell => g.has(cell) ? C.gain : current.bh[cell]>0 ? C.foot : (LC_SOFT[V[cell*nk+current.gk[cell]-1]]||LC_SOFT[14])); });
+  }
+  renderControls(); renderLegend(); renderText(); readout(); dirty = true;
+}
+async function ensureSun(){
+  if(!NEEDS_SUN[state.view] || (sun && sun.id===state.city)) return true;
+  const id = state.city, meta = CITIES.find(c=>c.id===id), ld = $("#loading");
+  ld.hidden = false; ld.textContent = fill(t("loadingsun"),{c:meta.name[state.lang]});
+  try{ const s = await getSun(id); if(state.city!==id) return false; s.id = id; sun = s;
+    if(!sun.dates.includes(state.date)) state.date = sun.ref;
+    if(!sun.hours.includes(state.hour)) state.hour = 12;
+    if(sun.bus && !sun.bus.hours.includes(state.busHour)) state.busHour = 14;
+    ld.hidden = true; return true;
+  }catch(err){ ld.textContent = String(err.message||err); return false; }
+}
+async function applyView(keepView){
+  selected = hover = null;
+  if(mode()!=="dual") state.zone = 0;
+  renderStatic(); renderControls(); renderText();
+  if(!(await ensureSun())) return;
+  renderControls(); rebuild(keepView); renderLegend(); renderText(); readout();
+}
 async function selectCity(id){
-  state.city = id; setHash(); renderStatic();
-  const meta = CITIES.find(c=>c.id===id), ld = $("#loading");
-  ld.hidden = false; ld.textContent = fill(t("loading"),{c:meta.name[state.lang]}); tip.style.display = "none";
+  state.city = id; const meta = CITIES.find(c=>c.id===id), ld = $("#loading");
+  if(!viewsOf(meta).includes(state.view)) state.view = "form";
+  setHash(); renderStatic();
+  ld.hidden = false; ld.textContent = fill(t("loading"),{c:meta.name[state.lang]});
   try{
     const data = await getCity(id);
     if(state.city!==id) return;
-    current = data; rebuild(false); renderCity(); ld.hidden = true;
+    current = data; if(sun && sun.id!==id) sun = sunCache[id] ? Object.assign(sunCache[id],{id}) : null;
+    state.date = meta.sun ? meta.sun.ref_date : "01-01"; state.zone = 0; afterKey = "";
+    freeScene(); Loc.render(current);
+    ld.hidden = true;
+    await applyView(false);
   }catch(err){ ld.textContent = String(err.message||err); }
 }
-function selectLayer(l){ state.layer = l; setHash(); renderStatic(); rebuild(true); renderCity(); tip.style.display="none"; }
-document.querySelectorAll(".lang button").forEach(b=>b.onclick = () => { tip.style.display = "none"; state.lang = b.dataset.lang; setHash(); renderStatic(); renderCity(); });
-$("#trees").onchange = e => { state.trees = e.target.checked; dirty = true; };
-window.addEventListener("hashchange",()=>{
-  const before = {city:state.city, layer:state.layer};
-  tip.style.display = "none"; readHash();
-  if(state.city!==before.city){ selectCity(state.city); return; }
-  renderStatic(); if(state.layer!==before.layer) rebuild(true); renderCity();
+function selectView(v){
+  const was = mode(); state.view = v; setHash();
+  applyView(was===mode() && was==="3d");
+}
+document.querySelectorAll("#lang button").forEach(b=>b.onclick = () => { if(state.lang===b.dataset.lang) return; state.lang = b.dataset.lang; setHash(); renderStatic(); renderControls(); renderLegend(); renderText(); readout(); if(current) Loc.render(current); });
+$("#trees").onchange = e => { state.trees = e.target.checked; if(selected && selected.v===-2) selected = null; readout(); dirty = true; };
+$("#solids").onchange = e => { state.solids = e.target.checked; dirty = true; };
+$("#zone").onchange = e => { state.zone = Number(e.target.value); homeView(false); renderText(); };
+$("#date").onchange = e => { state.date = e.target.value; refresh(); };
+$("#hour").oninput = e => { if(state.view==="bus") state.busHour = Number(e.target.value); else state.hour = Number(e.target.value); refresh(); };
+document.addEventListener("keydown", e => {
+  if((e.key!=="ArrowLeft" && e.key!=="ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || !current) return;
+  if(e.target.closest && e.target.closest("canvas,svg,select,input,textarea,[contenteditable=true]")) return;
+  const list = viewsOf(current.meta), i = (list.indexOf(state.view)+(e.key==="ArrowRight" ? 1 : -1)+list.length)%list.length;
+  e.preventDefault(); const inSteps = $("#steps").contains(e.target);
+  selectView(list[i]);
+  if(inSteps){ const b = $("#steps [data-view="+list[i]+"]"); if(b) b.focus(); }
 });
+window.addEventListener("hashchange",()=>{
+  const before = {city:state.city, view:state.view};
+  readHash();
+  if(state.city!==before.city){ selectCity(state.city); return; }
+  if(state.view!==before.view){ applyView(false); return; }
+  renderStatic(); renderControls(); renderLegend(); renderText(); readout(); if(current) Loc.render(current);
+});
+window.addEventListener("resize",()=>{ if(mode()==="dual") renderControls(); });
 
-/* ---------- start ---------- */
+/* ================= start ================= */
 readHash(); renderStatic();
 if(!gl || typeof DecompressionStream==="undefined"){ $("#loading").textContent = t("nowebgl"); }
 else if(!CITIES.length){ $("#loading").textContent = t("nodata"); }

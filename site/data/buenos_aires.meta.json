@@ -71,5 +71,22 @@
   "elevation_max_m": 38.4
  },
  "view_point_height": 1.5,
+ "sun": {
+  "ref_date": "01-01",
+  "dates": [
+   "01-01",
+   "08-01"
+  ],
+  "hours": [
+   6,
+   20
+  ],
+  "max_jan_surface_kwh_m2": 224.7,
+  "trees": 6,
+  "bus_stops": [
+   "Bartolomé Mitre",
+   "Obelisco Sur"
+  ]
+ },
  "dem_min": 17.290214083358922
 }

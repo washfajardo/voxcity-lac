@@ -71,5 +71,19 @@
   "elevation_max_m": 31.1
  },
  "view_point_height": 1.5,
+ "sun": {
+  "ref_date": "08-01",
+  "dates": [
+   "01-01",
+   "08-01"
+  ],
+  "hours": [
+   6,
+   20
+  ],
+  "max_jan_surface_kwh_m2": 137.9,
+  "trees": 6,
+  "bus_stops": []
+ },
  "dem_min": -1.5612873721437472
 }

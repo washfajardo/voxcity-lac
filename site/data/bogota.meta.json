@@ -71,5 +71,22 @@
   "elevation_max_m": 2687.4
  },
  "view_point_height": 1.5,
+ "sun": {
+  "ref_date": "08-01",
+  "dates": [
+   "01-01",
+   "08-01"
+  ],
+  "hours": [
+   6,
+   20
+  ],
+  "max_jan_surface_kwh_m2": 165.3,
+  "trees": 6,
+  "bus_stops": [
+   "San Martín",
+   "La Alameda"
+  ]
+ },
  "dem_min": 2583.948891365031
 }

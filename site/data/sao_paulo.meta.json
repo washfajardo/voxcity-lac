@@ -71,5 +71,22 @@
   "elevation_max_m": 838.2
  },
  "view_point_height": 1.5,
+ "sun": {
+  "ref_date": "08-01",
+  "dates": [
+   "01-01",
+   "08-01"
+  ],
+  "hours": [
+   6,
+   20
+  ],
+  "max_jan_surface_kwh_m2": 155.6,
+  "trees": 6,
+  "bus_stops": [
+   "Avenida Paulista, 1578",
+   "Viad. Bernardino Tranchesi"
+  ]
+ },
  "dem_min": 761.3248365131154
 }
